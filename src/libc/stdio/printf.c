@@ -3,6 +3,7 @@
 #include <stdarg.h>
 #include <stdio.h>
 #include <string.h>
+#include <stdlib.h>
 
 static bool print(const char* data, size_t length) {
 	const unsigned char* bytes = (const unsigned char*) data;
@@ -64,7 +65,21 @@ int printf(const char* restrict format, ...) {
 		} else if (*format == 'i') {
 			format++;
 			const int num = va_arg(parameters, const int);
-			char* str = "Not implemented in " __FILE__;
+			char* str;
+			itoa(num, str, 10);
+			size_t len = strlen(str);
+			if (maxrem < len) {
+				// TODO: Set errno to EOVERFLOW.
+				return -1;
+			}
+			if (!print(str, len))
+				return -1;
+			written += len;
+		} else if (*format == 'x') {
+			format++;
+			const int num = va_arg(parameters, const int);
+			char* str;
+			itoa(num, str, 0x10);
 			size_t len = strlen(str);
 			if (maxrem < len) {
 				// TODO: Set errno to EOVERFLOW.
