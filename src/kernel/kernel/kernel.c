@@ -1,8 +1,10 @@
 #include <stdio.h>
 
 #include <kernel/tty.h>
+//#include <vwaos/lorem.h>
 
-void kernel_main(void) {
+void kmain(void) {
 	terminal_initialize();
-	printf("Hello, kernel World!\n");
+	printf("Initialized Terminal\n");
+	printf("%i", 69);
 }
