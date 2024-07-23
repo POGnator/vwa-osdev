@@ -1,0 +1,291 @@
+\documentclass[a4paper,12pt,oneside,openright,listof=entryprefix]{scrbook}
+% ,listof=nochaptergap
+% \chapterstyle{veelo}
+\usepackage{microtype}
+\usepackage{geometry}
+\usepackage{url}
+\usepackage[hidelinks]{hyperref}				% links in pdf
+
+\usepackage{verbatim}  			 % Code-Environment
+\usepackage[lined,linesnumbered,algochapter]{algorithm2e} % Algorithm-Environment
+\usepackage{listings}
+
+\usepackage{pgf}					
+\usepackage{tikz}	
+\usepackage{mathrsfs}       % tikz graphics
+\usetikzlibrary{arrows,automata}
+\usepackage{acronym}
+\usepackage{placeins}
+\usepackage{graphicx} % Figures
+\usepackage{tabularx}       % Table
+\usepackage{float}          % Position von Abbildungen erzwingen
+\usepackage{caption}
+\usepackage{subcaption}
+\usepackage{rotating} 				%for sideways tables/figures
+% \usepackage{tikz}
+\usetikzlibrary{calc,fadings,decorations.pathreplacing,decorations.pathmorphing}
+
+\usepackage{amsmath}
+\usepackage{mathtools}
+\usepackage{amssymb}
+\usepackage{amsthm}
+\usepackage{romannum}
+\usepackage{dsfont}
+\usepackage[ngerman]{babel}
+% \renewcaptionname{ngerman}{\figurename}{Abb.}
+\usepackage{bibgerm}  		 % Deutsche Bezeichnungen, Automatisches Zusammenfassen von Literaturstellen %"cite" mit biblatex nicht mehr nötig
+\usepackage[ngerman]{varioref} 
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{multirow}
+\usepackage{csquotes}
+% \usepackage{booktabs}
+% \usepackage{pdflscape}
+\usepackage{pdfpages}
+% \usepackage{vcell}
+\usepackage{color}
+% \usepackage[none]{hyphenat} % Zeilenumbruch
+
+\setcounter{secnumdepth}{3}     % Nummerierung von subsubsection
+\setcounter{tocdepth}{3}        %Anführung von subsubsection im Inhaltsverzeichnis 
+% \setcounter{secnumdepth}{4}  % Nummerierung von paragraph
+% \setcounter{tocdepth}{4}        %Anführung von paragraph im Inhaltsverzeichnis 
+
+%% Beginn - Abbildungsverzeichniszusatz Abb.
+\usepackage[titles]{tocloft}                  %titles für seperate Seiten
+
+% \DeclareTOCStyleEntry[linefill=\dotfill]{default}{chapter}% siehe
+                                % KOMA-Script-Anleitung, Kapitel zu tocbasic
+\DeclareTOCStyleEntry[linefill=\dotfill]{default}{chapter}
+%\recalctypearea% Eigentlich wichtig (siehe KOMA-Script-Anleitung, Kapitel 2), aber aufgrund der Verwendung von geometry auskommentiert.
+
+% \DeclareTOCStyleEntry[linefill=\dotfill]{default}{section}% siehe
+                                % KOMA-Script-Anleitung, Kapitel zu tocbasic
+\DeclareTOCStyleEntry[linefill=\dotfill]{default}{section}
+%\recalctypearea% Eigentlich wichtig (siehe KOMA-Script-Anleitung, Kapitel 2), aber aufgrund der Verwendung von geometry auskommentiert.
+
+% \DeclareTOCStyleEntry[linefill=\dotfill]{default}{subsection}% siehe
+                                % KOMA-Script-Anleitung, Kapitel zu tocbasic
+\DeclareTOCStyleEntry[linefill=\dotfill]{default}{subsection}
+%\recalctypearea% Eigentlich wichtig (siehe KOMA-Script-Anleitung, Kapitel 2), aber aufgrund der Verwendung von geometry auskommentiert.
+
+% \DeclareTOCStyleEntry[linefill=\dotfill]{default}{subsubsection}% siehe
+                                % KOMA-Script-Anleitung, Kapitel zu tocbasic
+\DeclareTOCStyleEntry[linefill=\dotfill]{default}{subsubsection}
+%\recalctypearea% Eigentlich wichtig (siehe KOMA-Script-Anleitung, Kapitel 2), aber aufgrund der Verwendung von geometry auskommentiert.
+
+% \DeclareTOCStyleEntry[linefill=\dotfill]{default}{table}% siehe
+                                % KOMA-Script-Anleitung, Kapitel zu tocbasic
+\DeclareTOCStyleEntry[linefill=\dotfill]{default}{table}
+%\recalctypearea% Eigentlich wichtig (siehe KOMA-Script-Anleitung, Kapitel 2), aber aufgrund der Verwendung von geometry auskommentiert.
+
+% \DeclareTOCStyleEntry[linefill=\dotfill]{default}{figure}% siehe
+                                % KOMA-Script-Anleitung, Kapitel zu tocbasic
+\DeclareTOCStyleEntry[linefill=\dotfill]{default}{figure}
+%\recalctypearea% Eigentlich wichtig (siehe KOMA-Script-Anleitung, Kapitel 2), aber aufgrund der Verwendung von geometry auskommentiert.
+ 
+\renewcommand{\cfttabpresnum}{Tab. } 
+\renewcommand{\cftfigpresnum}{Abb. }
+%\renewcommand{\cftfigaftersnum}{\textbf{:}}
+%\renewcommand{\cfttabaftersnum}{\textbf{:}}
+\setlength{\cftfignumwidth}{2cm}							
+\setlength{\cfttabnumwidth}{2,5cm}                                      
+\setlength{\cftfigindent}{0cm}                                          
+\setlength{\cfttabindent}{0cm} 
+%% Ende - Abbildungsverzeichniszusatz Abb.
+
+%% Beginn - Abbildungsverzeichniszusatz Kapitel x - Zusatz
+\usepackage{etoolbox, tocloft}
+\preto\figure{%
+  \ifnum\value{figure}=0\addtocontents{lof}{{\bfseries Kapitel \thechapter\vskip10pt}}\fi
+}
+%% Ende - Abbildungsverzeichniszusatz Kapitel x - Zusatz
+
+\setlength{\skip\footins}{10mm}
+
+% \usepackage{tocloft}
+% \renewcommand\cftchapdotsep{\cftdotsep}
+% \renewcommand\cftchapleader{\cftdotfill{\cftchapdotsep}}
+% \renewcommand\cftsecleader{\cftdotfill{\cftdotsep}}
+
+% \usepackage[ngerman]{babel}
+% \usepackage{amsmath,amssymb,amstext}
+% \usepackage{graphicx}
+\usetikzlibrary{arrows}
+\usepackage[backend=biber,sorting=none,maxnames=99]{biblatex}
+\DefineBibliographyStrings{ngerman}{%
+  urlseen = {Zugriff am}
+}
+\addbibresource{references.bib}
+
+
+\begin{document}
+
+\setlength{\parindent}{0pt}
+
+%%
+%%  FRONTMATTER
+%%
+
+\frontmatter
+\addtocontents{toc}{~\hfill\textbf{Seite}\par}
+%
+% Titelpage 
+%
+\input{chapters/frontmatter/titlepage}
+% \includepdf{chapters/frontmatter/titlepage.pdf}
+% \maketitle
+\pagenumbering{Roman}
+
+%
+% Danksagung
+%
+\chapter{Danksagung}
+\label{ch:danksagung}
+\acresetall 
+\input{chapters/mainmatter/danksagung}
+
+%
+% Abstract
+%
+\chapter{Abstract}
+\label{ch:abstract}
+\acresetall 
+\input{chapters/frontmatter/abstract}
+
+%
+% Begleitprotokoll 
+%
+% \include{chapters/frontmatter/begleitprotokoll}
+
+%
+% Inhaltsverzeichnis
+%
+\acresetall 
+\tableofcontents
+
+
+%%
+%%  MAINMATTER
+%%
+
+\mainmatter
+%\begin{Spacing}{1.3}
+\pagenumbering{arabic}
+%\pagestyle{myheadings}
+
+%
+% Chapters
+%
+
+% Einleitung
+\chapter{Einleitung}
+\label{ch:einleitung}
+\acresetall 
+\input{chapters/mainmatter/einleitung}
+
+
+% Grundlagen der Mathematik
+\chapter{The Basic Elements of an Operating System}
+\label{ch:basic_elements}
+\acresetall 
+\input{chapters/mainmatter/basic_elements.tex}
+
+\begin{comment}
+
+% Grundlagen der Physik
+\chapter{Physikalische Grundlagen}
+\label{ch:physikalische_grundlagen}
+\acresetall 
+\input{chapters/mainmatter/physikalische_grundlagen}
+
+
+
+% Grundlagen der Quantenteleportation
+\chapter{Grundlagen der Relativitätstheorie}
+\label{chp:grundlagen_relativitaetstheorie}
+\acresetall
+\input{chapters/mainmatter/grundlagen_relativitaetstheorie}
+
+\chapter{Grundlagen der Interferometrie}
+\label{chp:grundlagen_interferometrie}
+\acresetall
+\input{chapters/mainmatter/grundlagern_interferometrie}
+
+% Gravitationswellen
+\chapter{Gravitationswellen}
+\label{chp:gravitationswellen}
+\acresetall
+\input{chapters/mainmatter/gravitationswellen}
+
+
+
+
+
+
+% Aufbaubschreibung des Experiments Quantum teleportation over 143km
+\chapter{Experiment}
+\label{chp:experiment}
+\acresetall
+\input{chapters/mainmatter/experiment}
+
+
+
+% Zukunftspotenzial
+\chapter{Zukunftspotenzial}
+\label{chp:zukunftspotenzial}
+\acresetall
+\input{chapters/mainmatter/zukunftspotenzial}
+
+
+% Résumé
+\chapter{Résumé}
+\label{chp:resume}
+\acresetall
+\input{chapters/mainmatter/resume}
+
+\end{comment}
+
+%%
+%%  BACKMATTER
+%%
+\backmatter
+\pagenumbering{roman}
+% \setcounter{page}{7}
+
+%
+% Bibliography
+%
+\chapter{Literaturverzeichnis}
+\label{chp:literaturverzeichnis}
+\addcontentsline{toc}{section}{Literaturverzeichnis der verwendeten Literatur}
+\printbibliography[notkeyword=abbildung,heading=subbibliography, title={Literaturverzeichnis der verwendeten Literatur}]
+\addcontentsline{toc}{section}{Literaturverzeichnis der Abbildungen}
+\printbibliography[heading=subbibliography, keyword=abbildung, title={Literaturverzeichnis der Abbildungen}]
+
+%
+% List of Figures
+%
+\cleardoublepage
+\setchapterpreamble{Die in der Bildunterschrift im Textverlauf nicht ausdrücklich mit einer Quelle gekennzeichneten Abbildungen stammen aus eigener Bearbeitung.\bigskip
+\begin{flushright}
+\textbf{Seite}
+\end{flushright}}
+\renewcaptionname{ngerman}{\figurename}{Abb.}
+\listoffigures
+\addcontentsline{toc}{chapter}{Abbildungsverzeichnis}
+%
+% List of Tables
+%
+% \cleardoublepage
+% \listoftables
+% \addcontentsline{toc}{chapter}{Tabellenverzeichnis}
+
+% Eidesstattliche Erklärung
+\chapter{Eidesstattliche Erklärung}
+\label{chp:eidesstattliche_erklaerung}
+\acresetall
+\input{chapters/backmatter/eidesstattliche_erklaerung}
+
+
+\end{document}
