@@ -4,4 +4,36 @@
 
 \label{ch.basic_elements}
 
-hallo
+Operating Systems consist of several components. This chapter explains the architecture as simple as possible.
+
+\section{Bootloader}
+
+When starting a computer, the first program executed is the Basic Input Output System or BIOS for short. After initializing and configuring hardware, it starts the first program on a hard drive: The bootloader. Its job is to start an Operating System. However, this piece of software is very limited in size, one sector of a hard drive or 512 bytes to be exact. This is why almost all bootloaders transfer execution to a secondary bootloader. It typically resides in the first segment of a hard drive. This loader lists all available Operating Systems and lets the user choose which one to start.\cite[34-35]{tanenbaum_modern_os}
+
+In the 21st century, there have been efforts to move away from the typical BIOS/Bootloader principle to a more unified model. The Extensible Firmware Interface (EFI) is a standard for modern computer hardware. Instead of having to start from scratch, EFI gives access to driver code, for example for file systems and memory paging. This works because of the EFI System Table. A pointer to said System Table is passed to the loaded EFI executable that it can access EFI Boot Services, EFI Runtime Services, Protocol services and much more. This feature-rich environment makes developing an OS much easier, especially when just starting out.\cite{efiarchitecture} However, there is a big downside to it: EFI executables are dependent on the device's firmware. Since firmware can and will only rarely be updated, support for older hardware falls flat.
+
+\section{The Kernel}
+
+On the most basic level, the kernel of an Operating System manages resources. To do so, it must be able to \q{[…] execute any instruction the machine is capable of executing.\cite[1-2]{tanenbaum_modern_os}} This execution mode is known as the kernel mode or supervisor mode. No other piece of software should run in this mode, since, as mentioned before, it grants full access to the system. Running anything other than the kernel like this would pose a huge security risk. \q{The rest of the software runs in user mode, in which only a subset of the machine instructions is available.\cite[1-2]{tanenbaum_modern_os}}
+
+There are a lot of approaches to structuring an Operating System, and the kernel is no exception. Here are the most popular kernel models: \bigskip
+
+\textbf{Monolithic Kernel}
+
+This kernel model is the most popular option, for example being used by Unix, Linux and MS-DOS. Their main trait is that the whole operating system is a standalone executable file. Every part of the kernel can interact with each other without consequences. One of the upsides to this approach is that it is very efficient. However, without incorporating restrictions, such a system can become very confusing to understand and to work on. Another possible weakness of a monolithic kernel is stability. When a service in the kernel crashes, it takes down the whole system. This happens due to the Operating System essentially being one singular program.
+
+In a monolithic Operating System, programs use so-called system calls to utilize the kernel's functionality. First, the program puts parameters for the system call into a place in memory known as the stack. After this, the program executes an instruction which switches the processor from user mode to kernel mode and the system call is handled. After finishing the call, for example opening a file, the computer returns to user mode and the program resumes execution.\cite[63]{tanenbaum_modern_os}
+
+\begin{quote}
+    In addition to the core operating system that is loaded when the computer is booted, many operating systems support loadable extensions, such as I/O device drivers and file systems. These components are loaded on demand. […] In Windows they are called DLLs (Dynamic-Link Libraries). They have file extension .dll […]. \cite[63]{tanenbaum_modern_os}
+\end{quote}
+
+\textbf{Microkernel}
+
+A microkernel aims to create a minimal program in kernel mode and to operate in user mode as long as possible. Its main arguments are reliability and security.
+
+In an operating system following this design, all of its functionality is split into small modules run in user mode. At its core sits the kernel which is reduced to only process managing and allowing interaction between a module and a piece of hardware. This makes the whole system resistant to crashes induced by kernel bugs.
+
+Let us compare an audio driver on a monolithic system and a microkernel. Assuming the driver bugs out and tries to write to a disk, what would happen? On the microkernel, the kernel would recognize a not permitted write request, which it would deny. In the end, the audio driver would simply crash like any other user program. On a monolithic system, if the driver is provided by the kernel (which it is a lot of the time) and it experiences a crash, the kernel and in turn the whole system crashes. \cite[65-68]{tanenbaum_modern_os} \bigskip
+
+\textbf{Exokernel}

@@ -54,6 +54,28 @@
 %% Beginn - Abbildungsverzeichniszusatz Abb.
 \usepackage[titles]{tocloft}                  %titles für seperate Seiten
 
+% Code blocks
+\definecolor{dkgreen}{rgb}{0,0.6,0}
+\definecolor{gray}{rgb}{0.5,0.5,0.5}
+\definecolor{mauve}{rgb}{0.58,0,0.82}
+
+\lstset{frame=tb,
+  language=C,
+  aboveskip=3mm,
+  belowskip=3mm,
+  showstringspaces=false,
+  columns=flexible,
+  basicstyle={\small\ttfamily},
+  numbers=none,
+  numberstyle=\tiny\color{gray},
+  keywordstyle=\color{blue},
+  commentstyle=\color{dkgreen},
+  stringstyle=\color{mauve},
+  breaklines=true,
+  breakatwhitespace=true,
+  tabsize=3
+}
+
 % \DeclareTOCStyleEntry[linefill=\dotfill]{default}{chapter}% siehe
                                 % KOMA-Script-Anleitung, Kapitel zu tocbasic
 \DeclareTOCStyleEntry[linefill=\dotfill]{default}{chapter}
@@ -118,6 +140,7 @@
 }
 \addbibresource{references.bib}
 
+\newcommand{\q}[1]{``#1''} % Quotes
 
 \begin{document}
 
@@ -185,21 +208,20 @@
 \input{chapters/mainmatter/einleitung}
 
 
-% Grundlagen der Mathematik
+% The Basic Elements of an Operating System
 \chapter{The Basic Elements of an Operating System}
 \label{ch:basic_elements}
 \acresetall 
 \input{chapters/mainmatter/basic_elements.tex}
 
-\begin{comment}
 
 % Grundlagen der Physik
-\chapter{Physikalische Grundlagen}
-\label{ch:physikalische_grundlagen}
+\chapter{Preparing your Environment}
+\label{ch:prep_environment}
 \acresetall 
-\input{chapters/mainmatter/physikalische_grundlagen}
+\input{chapters/mainmatter/prep_environment}
 
-
+\begin{comment}
 
 % Grundlagen der Quantenteleportation
 \chapter{Grundlagen der Relativitätstheorie}
