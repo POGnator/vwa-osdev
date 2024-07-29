@@ -13,6 +13,7 @@ When starting a computer, the first program executed is the Basic Input Output S
 In the 21st century, there have been efforts to move away from the typical BIOS/Bootloader principle to a more unified model. The Extensible Firmware Interface (EFI) is a standard for modern computer hardware. Instead of having to start from scratch, EFI gives access to driver code, for example for file systems and memory paging. This works because of the EFI System Table. A pointer to said System Table is passed to the loaded EFI executable that it can access EFI Boot Services, EFI Runtime Services, Protocol services and much more. This feature-rich environment makes developing an OS much easier, especially when just starting out.\cite{efiarchitecture} However, there is a big downside to it: EFI executables are dependent on the device's firmware. Since firmware can and will only rarely be updated, support for older hardware falls flat.
 
 \section{The Kernel}
+\label{the_kernel}
 
 On the most basic level, the kernel of an Operating System manages resources. To do so, it must be able to \q{[…] execute any instruction the machine is capable of executing.\cite[1-2]{tanenbaum_modern_os}} This execution mode is known as the kernel mode or supervisor mode. No other piece of software should run in this mode, since, as mentioned before, it grants full access to the system. Running anything other than the kernel like this would pose a huge security risk. \q{The rest of the software runs in user mode, in which only a subset of the machine instructions is available.\cite[1-2]{tanenbaum_modern_os}}
 
@@ -34,6 +35,45 @@ A microkernel aims to create a minimal program in kernel mode and to operate in 
 
 In an operating system following this design, all of its functionality is split into small modules run in user mode. At its core sits the kernel which is reduced to only process managing and allowing interaction between a module and a piece of hardware. This makes the whole system resistant to crashes induced by kernel bugs.
 
-Let us compare an audio driver on a monolithic system and a microkernel. Assuming the driver bugs out and tries to write to a disk, what would happen? On the microkernel, the kernel would recognize a not permitted write request, which it would deny. In the end, the audio driver would simply crash like any other user program. On a monolithic system, if the driver is provided by the kernel (which it is a lot of the time) and it experiences a crash, the kernel and in turn the whole system crashes. \cite[65-68]{tanenbaum_modern_os} \bigskip
+Let us compare an audio driver on a monolithic system and a microkernel. Assuming the driver bugs out and tries to write to a disk, what would happen? On the microkernel, the kernel would recognize a not permitted write request, which it would deny. In the end, the audio driver would simply crash like any other user program. On a monolithic system, if the driver is provided by the kernel (which it is a lot of the time) and it experiences a crash, the kernel and in turn the whole system crashes.
+
+In kernels like these, programs in user mode are divided into three layers with their own security clearance. The first and most low-level consists of device drivers. Since these have to \q{ask} the kernel to access hardware, the system is much more secure. However, this decreases efficiency of said drivers. In the second layer, you can find the operating system's servers. These provide the third layer with crucial utility, such as file systems and process management.\cite[65-68]{tanenbaum_modern_os} The only software that the user directly interacts with is from layer three. \bigskip
 
 \textbf{Exokernel}
+
+Exokernels take a very different approach. Instead of having one device that runs one OS, the kernel partitions resources to be able to run multiple operating systems. Since every \q{guest OS} runs in the exokernel's user mode, one guest crashing does not affect the whole system. When a guest ends execution, some resources can even be made larger for the remaining guests. All that an exokernel does is hosting other operating systems and partitioning resources and keeping \q{[...] the virtual machines out of each other's hair}.\cite[73]{tanenbaum_modern_os}
+
+\begin{figure}
+    \center
+    \input{figures/exokernel.tex}
+    \caption{A visual depiction of how an Exokernel works.
+    \newline The kernel sits on top of the hardware and distributes raw resources to different operating systems running on this device. Each OS is containerized and cannot access other resources except for those provided by the exokernel.}
+\end{figure}
+
+\section{The C Standard library and development interface}
+
+In a nutshell, no matter the programming language, a library consists of programming tools that can be used in a lot of programs.\cite[1]{the_c_stdlib} for example, take this piece of code:
+
+\begin{lstlisting}
+#include <stdio.h> // This program uses functions out of the standardized input/output library stdio.h
+#include <stdlib.h> // Same with the general standard library (stdlib.h)
+
+int main() { // The entry point of this program is a default feature of the language C
+    printf("Hello, user! What is your name? "); // Library function to show any message on the screen
+    char name[32]; // Initialize the variable called "name" to store user input with a maximum length of 32 characters
+    fgets(name, 31, stdin); // Get input from the user via the standard input (stdin), 31 characters + terminating character null
+    printf("Hello, %s!", name); // Welcome the user with "%s" being the value of "name"
+    exit(0); // Finally, exit the program
+}
+\end{lstlisting}
+
+The output of this program for the name $Gabriel$ would look like this:
+
+
+\begin{center}
+    \includegraphics[width=0.75\textwidth]{figures/libc_output.png}
+\end{center}
+
+This Program utilizes the library functions $printf$, $fgets$ and $exit$ from $stdio$ and $stdlib$ to interact with the user. The special thing about these libraries, however, is that they are part of the \textbf{C standard library}. This is an interface standardized by \textbf{ANSI}, the American National Standards Institute, and \textbf{ISO}, the International Standards Organization.\cite[3]{the_c_stdlib}
+
+In a normal programming project, one would utilize the standard library which is already present on the host system. On Windows, this would be shipped in the $win32$ folder. On UNIX-like system such as GNU/Linux, it is common to have a version of $glibc$ present. However, when designing and developing a custom operating system, programmers typically write their own implementation of the C standard library.
