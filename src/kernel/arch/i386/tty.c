@@ -50,7 +50,7 @@ void terminal_putchar(char c) {
 	if (++terminal_column == VGA_WIDTH) {
 		terminal_column = 0;
 		if (++terminal_row == VGA_HEIGHT) {
-			strncpy(terminal_buffer-VGA_WIDTH, terminal_buffer, VGA_WIDTH*VGA_HEIGHT);
+			strncpy((char*)terminal_buffer-VGA_WIDTH, (char*)terminal_buffer, VGA_WIDTH*VGA_HEIGHT);
 			terminal_row--;
 			for(int i = VGA_WIDTH*(VGA_HEIGHT-1); i < VGA_WIDTH*VGA_HEIGHT; i++) {
 				terminal_buffer[i] = 0;

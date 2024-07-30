@@ -76,4 +76,27 @@ The output of this program for the name $Gabriel$ would look like this:
 
 This Program utilizes the library functions $printf$, $fgets$ and $exit$ from $stdio$ and $stdlib$ to interact with the user. The special thing about these libraries, however, is that they are part of the \textbf{C standard library}. This is an interface standardized by \textbf{ANSI}, the American National Standards Institute, and \textbf{ISO}, the International Standards Organization.\cite[3]{the_c_stdlib}
 
-In a normal programming project, one would utilize the standard library which is already present on the host system. On Windows, this would be shipped in the $win32$ folder. On UNIX-like system such as GNU/Linux, it is common to have a version of $glibc$ present. However, when designing and developing a custom operating system, programmers typically write their own implementation of the C standard library.
+In a normal programming project, one would utilize the standard library which is already present on the host system. On Windows, this would be shipped in the $win32$ folder. On UNIX-like system such as GNU/Linux, it is common to have a version of $glibc$ present.
+
+Now, why do programs need libraries? Instead of relying on for instance $memcpy$ from $string.h$, could a programmer implement said function instead of calling it? This would be totally possible. This is completely possible, yet very unpractical since at some point of a project it would mean reimplementing the complete library. However, when writing an operating system from the ground up, this standard has to be implemented before it can be used.\cite[190]{ansi2005iso}
+
+When designing and developing a custom operating system, programmers typically write their own implementation of the C standard library as long as porting $glibc$ is not feasible. \bigskip
+
+\textbf{Libk}
+
+$Libk$, also known as the kernel library, is an extension of the C library. When the OS is interacting in kernel mode as seen in chapter \ref{the_kernel}, it needs to handle some functions and especially errors differently than programs in user mode. $abort$ is a good example for this. When a non-kernel program calls said libc function, the program ends. The host system is notified that said program terminated unsuccessfully.\cite[364-365]{ansi2005iso} However, when $abort$ is called in kernel mode through libk, a kernel panic occurs and the system halts since the host system cannot return unsuccessful termination to anyone other than the user.
+
+\section{Drivers and Abstractions}
+
+Device drivers play another crucial role in an operating system. Their job is to abstract devices to fit to a programming interface. Therefore, a driver is used to \q{translate} inputs from this interface to how the device actually understands commands.\cite[1]{corbetlinuxdrivers} Hardware, and in turn devices, are ugly. At least from a programming perspective. Due to technology evolving over the time, standards tend to be very inconsistent and too different to uniform on a hardware level without being incompatible with old versions. Drivers uniform this by turning the \q{ugly details} of how a device actually works into \q{beautiful} abstractions. By turning these devices into abstractions, the device driver turns \q{[...] a nearly impossible task into two managable ones.}\cite[4]{tanenbaum_modern_os} These tasks are turning the device into smart abstractions and using those to perform the task.
+
+For example, a file system does not want to care about which type of hard disk it is installed on. In this case, the operating systems looks for a driver suitable for this storage device. If it does not find the specific driver installed, the OS tries to use a generic one that could work.
+
+The most important abstraction in modern operating system is something that the average computer user interacts with almost daily: files. Files are an abstraction of disk sectors, having a file system managing where to put data.\cite[4]{tanenbaum_modern_os} \bigskip
+
+\textbf{The difference between abstraction and user interface}
+
+Abstractions and user interfaces can be easy to mix up, but live in very different layers of the operating system. As discussed before, abstractions are used by drivers to provide a clean interface for other programs. \textbf{User} interfaces, however, are these programs. Their job is to interact with the user. A web browser, for example, is a user interface to be able to interact with the abstraction that is the internet. Everything that a user can see on their screen is part of a user interface, let it be a file browser, text editor or even the desktop environment.\cite[5]{tanenbaum_modern_os}
+
+\section{User Space}
+
