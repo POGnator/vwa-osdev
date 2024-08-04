@@ -11,6 +11,8 @@
         "bootloaders",
         "Exokernel",
         "Exokernels",
-        "microkernel"
+        "microkernel",
+        "Minix",
+        "Skift"
     ]
 }
