@@ -55,6 +55,8 @@
 
 %% Beginn - Abbildungsverzeichniszusatz Abb.
 \usepackage[titles]{tocloft}                  %titles für seperate Seiten
+\usepackage[export]{adjustbox}
+\usepackage{wrapfig}
 
 % Code blocks
 \definecolor{dkgreen}{rgb}{0,0.6,0}
@@ -143,6 +145,9 @@
 \addbibresource{references.bib}
 
 \newcommand{\q}[1]{``#1''} % Quotes
+\newcommand{\cfcite}[2][]{
+  \cite[cf.][#1]{#2}
+} % Paraphrasing. Output is the same except there's a "cf." in the beginning
 
 \begin{document}
 

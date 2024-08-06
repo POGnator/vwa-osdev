@@ -1,48 +1,63 @@
 Before designing and developing your own Operating System, you should first look at the current market. This chapter underlines several operating systems, both popular and niche players.
 
+\begin{figure}[!htb]
+    \center
+    \scalebox{.8}{\input{figures/os_releases.tex}}
+    \caption{A rough timeline of the releases of some operating systems.}
+\end{figure}
+
 \section{Major Operating Systems}
 
 On today's market there are a lot of major players to choose from. This being said, however, there are a lot of end-users which are not even aware which one they are currently using. \bigskip
 
 \textbf{Android}
 
-Android is an operating system based on Linux \ref{linux}. Therefore, it shares a lot of similarities with distributions of said kernel. It is mainly developed by Google, however, there are a lot of other contributors since the core operating system is open source. One of the reasons to why Android is not a proprietary and closed-source effort is Linux's licensing, the GNU General Public License.\cite[802-804]{tanenbaum_modern_os}
+\begin{wrapfigure}{r}{0.5\textwidth}
+    \includegraphics[width=0.35\textwidth]{figures/android.png}
+    \caption{The logo of the Android operating system. \cite{logo_android}}
+\end{wrapfigure}
 
-Android is by far the most used operating system, occupying almost 45 percent\cite{OS_market_share} of the current market. Its main use case is in phones. Almost every phone or tablet that is not made by Apple runs on some kind of version of the Android Operating System. However, the use cases of Android do not stop at mobile phones. A lot of devices that are in need of a graphical user interface utilize said operating system for this use case. A lot of modern smart watches, smart TVs, medical devices and even cars use Android, hence the overwhelming usage.\cite[802-804]{tanenbaum_modern_os}\bigskip
+Android is an operating system based on Linux (see \ref{linux}). Therefore, it shares a lot of similarities with distributions of said kernel. It is mainly developed by Google, however, there are a lot of other contributors since the core operating system is open source. One of the reasons to why Android is not a proprietary and closed-source effort is Linux's licensing, the GNU General Public License. \cfcite[802-804]{tanenbaum_modern_os}
+
+Android is by far the most used operating system, occupying almost 45\% \cfcite{OS_market_share} of the current market. Its main use case is in phones. Almost every phone or tablet that is not made by Apple runs on some kind of version of the Android Operating System. However, the use cases of Android do not stop at mobile phones. A lot of devices that are in need of a graphical user interface utilize said operating system for this use case. A lot of modern smart watches, smart TVs, medical devices and even cars use Android, hence the overwhelming usage. \cfcite[802-804]{tanenbaum_modern_os}\bigskip
 
 \textbf{Microsoft Windows}
 \label{windows}
 
-Windows is an operating system that needs little to no introduction since it is the second most used OS on the market. Although being distant second in general\cite{OS_market_share}, on desktop computers, it is the dominant market leader with almost 3 out of 4 desktop computers using a version of Windows.\cite{desktop_market_share}
+% \begin{wrapfigure}{r}{0.5\textwidth}
+%     \includegraphics[width=0.35\textwidth]{figures/android.png} % https://de.m.wikipedia.org/wiki/Datei:Android_logo_2019_%28stacked%29.svg
+% \end{wrapfigure}
 
-Up until 1993, Windows utilized a version of MS-DOS at its core. However, Microsoft realized that this infrastructure did not meet their expectations for maintainability and capability. Therefore, the operating system was redesigned to be more capable, to have a proper structure and to be very portable between multiple architectures. This system is called NT for New Technology. The architecture of NT differs greatly from UNIX-like operating systems.\cite[859-860]{tanenbaum_modern_os}\bigskip
+Windows is an operating system that needs little to no introduction since it is the second most used OS on the market. Although being distant second in general \cfcite{OS_market_share}, on desktop computers, it is the dominant market leader with almost 3 out of 4 desktop computers using a version of Windows. \cfcite{desktop_market_share}
+
+Up until 1993, Windows utilized a version of MS-DOS at its core. However, Microsoft realized that this infrastructure did not meet their expectations for maintainability and capability. Therefore, the operating system was redesigned to be more capable, to have a proper structure and to be very portable between multiple architectures. This system is called NT for New Technology. The architecture of NT differs greatly from UNIX-like operating systems as it was made at a time where 32-bit devices were common, in contrary to 16-bit systems that were used in the 60s and 70s, when the first UNIX operating systems were structured. \cfcite[859-860]{tanenbaum_modern_os}\bigskip
 
 \textbf{OS X and iOS}
 
-OS X and iOS are operating systems developed mostly in-house by Apple. The OS is the product of decade-long research efforts and failed attempts. iOS is an adaptation of OS X specifically optimized for for mobile phones. Similarly to Windows \ref{windows}, OS X and iOS are mostly proprietary software with some modules being open source.\cite[1-41]{singh2006mac}
+OS X and iOS are operating systems developed mostly in-house by Apple. The OS is the product of decade-long research efforts and failed attempts. iOS is an adaptation of OS X specifically optimized for for mobile phones. Similarly to Windows \ref{windows}, OS X and iOS are mostly proprietary software with some modules being open source. \cfcite[1-41]{singh2006mac}
 
 \begin{quote}
 [...] Mac OS X is a mix of several technologies that differ not only in what they do but also in where they came from, which philosophies they represent, and how they are implemented. Nevertheless, Mac OS X presents a cohesive and consistent picture to the end user. The fact that Apple computers have a well-defined, limited hardware base is conducive to Apple's success in maintaining a mostly positive user experience despite the underlying software eclecticism seen in Mac OS X.\cite[43]{singh2006mac}
 \end{quote}
 
-The operating system is based on the UNIX-like architecture and is therefore structured similarly to Linux \ref{linux}.
+The operating system is based on the UNIX-like architecture and is therefore structured similarly to Linux (see chapter \ref{linux}).
 
 \section{Alternative Operating Systems}
 
 \textbf{Linux}
 \label{linux}
 
-This is a very popular variant of the UNIX operating system. It is mostly written in C. Although there are a lot of versions of UNIX, including FreeBSD and Minix, Linux is the most known and used of them. about 1.5 percent of systems currently run on Linux with a rising popularity especially on desktop computers\cite{OS_market_share}\cite[713-714]{tanenbaum_modern_os}
+This is a very popular variant of the UNIX (Uniplexed Information Computing System) operating system. It is mostly written in C. Although there are a lot of versions of UNIX, including FreeBSD and Minix, Linux is the most known and used of them. About 1.5\% of systems currently run on Linux with a rising popularity especially on desktop computers \cfcite{OS_market_share} \cfcite[713-714]{tanenbaum_modern_os}
 
-Linux, on its most basic level, employs the same infrastructure as other UNIX-compliant operating systems. For example, system calls from other UNIX systems are also implemented in Linux. This helps programs which were not specifically written with Linux in mind to be able to be ported to this operating system. \cite[713-714]{tanenbaum_modern_os}
+Linux, on its most basic level, employs the same infrastructure as other UNIX-compliant operating systems. For example, system calls from other UNIX systems are also implemented in Linux. This helps programs which were not specifically written with Linux in mind to be able to be ported to this operating system. \cfcite[713-714]{tanenbaum_modern_os}
 
-While Linux has become more and more user friendly over the years, it is still in a minority compared to more \q{mainstream} operating systems such as Windows and OS X.\cite{OS_market_share} This is because the operating system is designed with developers in mind. This user base typically knows their computer intimately and can therefore be presented with less intuitive user interfaces.\cite[723]{tanenbaum_modern_os} A fitting example for this is the difference between installing Windows 11 and the Linux flavor \q{Arch Linux}.
+While Linux has become more and more user friendly over the years, it is still a minority compared to more \q{mainstream} operating systems such as Windows and OS X. \cfcite{OS_market_share} This is because the operating system is designed with developers in mind. This user base typically knows their computer intimately and can therefore be presented with less intuitive user interfaces. \cfcite[723]{tanenbaum_modern_os} A fitting example for this is the difference between installing Windows 11 and the Linux flavor \q{Arch Linux} as outlined in 
 
 \begin{figure}
     \center
     \includegraphics[width=0.7\textwidth]{figures/ui_archlinux.png}
     \includegraphics[width=0.7\textwidth]{figures/ui_win11.png}
-    \caption{The installation interface of Arch Linux as opposed to Windows 11.\cite{archiso}\cite{win11_install}
+    \caption{The installation interface of Arch Linux as opposed to Windows 11. \cite{archiso}\cite{win11_install}
     \newline The difference is substantial. Windows presents the user with a very straightforward interface to install the operating system. On the other hand, Arch Linux drops the user into a terminal session with superficial instructions on how to connect to the internet and how to access the installation tutorial.
     }
 \end{figure}
