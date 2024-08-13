@@ -4,53 +4,57 @@
 
 \label{ch.basic_elements}
 
-Operating Systems consist of several components. This chapter explains the architecture as simple as possible.
+Operating Systems consist of several components. This chapter aims to explain the architecture as comprehensible as possible
 
 \section{Bootloader}
 
-When starting a computer, the first program executed is the Basic Input Output System or BIOS for short. After initializing and configuring hardware, it starts the first program on a hard drive: The bootloader. Its job is to start an Operating System. However, this piece of software is very limited in size, one sector of a hard drive or 512 bytes to be exact. This is why almost all bootloaders transfer execution to a secondary bootloader. It typically resides in the first segment of a hard drive. This loader lists all available Operating Systems and lets the user choose which one to start.\cite[34-35]{tanenbaum_modern_os}
+When starting a computer, the first program executed is the \textit{Basic Input Output System} or \textit{BIOS} for short. After initializing and configuring hardware, it starts the first program on a hard drive: The bootloader. Its job is to start an Operating System. However, this piece of software is very limited in size, one sector of a hard drive or 512 bytes to be exact. This is why almost all bootloaders transfer execution to a secondary bootloader. It typically resides in the first segment of a hard drive. This loader lists all available Operating Systems and lets the user choose which one to start.\cite[34-35]{tanenbaum_modern_os}
 
-In the 21st century, there have been efforts to move away from the typical BIOS/Bootloader principle to a more unified model. The Extensible Firmware Interface (EFI) is a standard for modern computer hardware. Instead of having to start from scratch, EFI gives access to driver code, for example for file systems and memory paging. This works because of the EFI System Table. A pointer to said System Table is passed to the loaded EFI executable that it can access EFI Boot Services, EFI Runtime Services, Protocol services and much more. This feature-rich environment makes developing an OS much easier, especially when just starting out.\cite{efiarchitecture} However, there is a big downside to it: EFI executables are dependent on the device's firmware. Since firmware can and will only rarely be updated, support for older hardware falls flat.
+In the 21st century, there have been efforts to move away from the typical BIOS/Bootloader principle to a more unified model. The \textit{Extensible Firmware Interface} (EFI) is a standard for modern computer hardware. Instead of having to start from scratch, EFI gives access to driver code, for example for file systems and memory paging. This works because of the \textit{EFI System Table}. A pointer to said System Table is passed to the loaded EFI executable that it can access EFI Boot Services, EFI Runtime Services, Protocol services and much more. This feature-rich environment makes developing an OS much easier, especially when just starting out.\cfcite{efiarchitecture} However, there is a big downside to it: EFI executables are dependent on the device's firmware. Since firmware can and will only rarely be updated, support for older hardware falls flat rather quickly.
 
 \section{The Kernel}
 \label{the_kernel}
 
-On the most basic level, the kernel of an Operating System manages resources. To do so, it must be able to \q{[…] execute any instruction the machine is capable of executing.\cite[1-2]{tanenbaum_modern_os}} This execution mode is known as the kernel mode or supervisor mode. No other piece of software should run in this mode, since, as mentioned before, it grants full access to the system. Running anything other than the kernel like this would pose a huge security risk. \q{The rest of the software runs in user mode, in which only a subset of the machine instructions is available.\cite[1-2]{tanenbaum_modern_os}}
+On the most basic level, the kernel of an Operating System manages resources. To do so, it must be able to \q{[…] execute any instruction the machine is capable of executing. \cite[1-2]{tanenbaum_modern_os}} This execution mode is known as the \textit{kernel mode} or \textit{supervisor mode}. No other piece of software should run in this mode, since, as mentioned before, it grants full access to the system. Running anything other than the kernel like this would pose a huge security risk. \q{The rest of the software runs in user mode, in which only a subset of the machine instructions is available. \cite[1-2]{tanenbaum_modern_os}}
 
 There are a lot of approaches to structuring an Operating System, and the kernel is no exception. Here are the most popular kernel models: \bigskip
 
 \textbf{Monolithic Kernel}
+\label{monolithic}
 
-This kernel model is the most popular option, for example being used by Unix, Linux and MS-DOS. Their main trait is that the whole operating system is a standalone executable file. Every part of the kernel can interact with each other without consequences. One of the upsides to this approach is that it is very efficient. However, without incorporating restrictions, such a system can become very confusing to understand and to work on. Another possible weakness of a monolithic kernel is stability. When a service in the kernel crashes, it takes down the whole system. This happens due to the Operating System essentially being one singular program.
+This kernel model is the most popular option, for example being used by Unix, Linux and MS-DOS. Their main trait is that the whole operating system is a standalone executable file. Every part of the kernel can interact with each other without consequences. One of the upsides to this approach is that it is very efficient. However, without incorporating restrictions, such a system can become very confusing to understand and to work on. Another possible weakness of a monolithic kernel is stability. When a service in the kernel crashes, it takes down the whole system. This happens due to the Operating System essentially being one singular program. \cfcite[63]{tanenbaum_modern_os}
 
-In a monolithic Operating System, programs use so-called system calls to utilize the kernel's functionality. First, the program puts parameters for the system call into a place in memory known as the stack. After this, the program executes an instruction which switches the processor from user mode to kernel mode and the system call is handled. After finishing the call, for example opening a file, the computer returns to user mode and the program resumes execution.\cite[63]{tanenbaum_modern_os}
+In a monolithic Operating System, programs use so-called \textit{system calls} to utilize the kernel's functionality. First, the program puts parameters for the system call into a place in memory known as the \textit{stack}. After this, the program executes an instruction which switches the processor from \textit{user mode} to \textit{kernel mode} and the system call is handled. After finishing the call, for example opening a file, the computer returns to user mode and the program resumes execution. \cfcite[63]{tanenbaum_modern_os}
 
 \begin{quote}
     In addition to the core operating system that is loaded when the computer is booted, many operating systems support loadable extensions, such as I/O device drivers and file systems. These components are loaded on demand. […] In Windows they are called DLLs (Dynamic-Link Libraries). They have file extension .dll […]. \cite[63]{tanenbaum_modern_os}
 \end{quote}
 
 \textbf{Microkernel}
+\label{microkernel}
 
-A microkernel aims to create a minimal program in kernel mode and to operate in user mode as long as possible. Its main arguments are reliability and security.
+A microkernel aims to create a minimal program in kernel mode and to operate in user mode as long as possible. Its main arguments are reliability and security. \cfcite[65-68]{tanenbaum_modern_os}
 
-In an operating system following this design, all of its functionality is split into small modules run in user mode. At its core sits the kernel which is reduced to only process managing and allowing interaction between a module and a piece of hardware. This makes the whole system resistant to crashes induced by kernel bugs.
+In an operating system following this design, all of its functionality is split into small modules run in user mode. At its core sits the kernel which is reduced to only process managing and allowing interaction between a module and a piece of hardware. This makes the whole system resistant to crashes induced by kernel bugs. \cfcite[65-68]{tanenbaum_modern_os}
 
-Let us compare an audio driver on a monolithic system and a microkernel. Assuming the driver bugs out and tries to write to a disk, what would happen? On the microkernel, the kernel would recognize a not permitted write request, which it would deny. In the end, the audio driver would simply crash like any other user program. On a monolithic system, if the driver is provided by the kernel (which it is a lot of the time) and it experiences a crash, the kernel and in turn the whole system crashes.
+Let us compare an audio driver on a monolithic system and a microkernel. Assuming the driver bugs out and tries to write invalid files to a disk instead of playing music, what would happen? On the microkernel, the kernel would recognize a not permitted write request, which it would deny. In the end, the audio driver would simply crash like any other user program. On a monolithic system, if the sound driver is provided by the kernel (which is the case a lot of the time) and it would try to do the same as seen before, the kernel and in turn the whole system could crash. \cfcite[65-68]{tanenbaum_modern_os}
 
-In kernels like these, programs in user mode are divided into three layers with their own security clearance. The first and most low-level consists of device drivers. Since these have to \q{ask} the kernel to access hardware, the system is much more secure. However, this decreases efficiency of said drivers. In the second layer, you can find the operating system's servers. These provide the third layer with crucial utility, such as file systems and process management.\cite[65-68]{tanenbaum_modern_os} The only software that the user directly interacts with is from layer three. \bigskip
+In kernels like these, programs in user mode are divided into three layers with their own security clearance. The first and most low-level consists of device drivers. Since these have to \q{ask} the kernel to access hardware, the system is much more secure. However, this decreases efficiency of said drivers. In the second layer, you can find the operating system's servers. These provide the third layer with crucial utility, such as file systems and process management. \cfcite[65-68]{tanenbaum_modern_os} The only software that the user directly interacts with is from layer three. \bigskip
 
 \textbf{Exokernel}
 
 Exokernels take a very different approach. Instead of having one device that runs one OS, the kernel partitions resources to be able to run multiple operating systems. Since every \q{guest OS} runs in the exokernel's user mode, one guest crashing does not affect the whole system. When a guest ends execution, some resources can even be made larger for the remaining guests. All that an exokernel does is hosting other operating systems and partitioning resources and keeping \q{[...] the virtual machines out of each other's hair}.\cite[73]{tanenbaum_modern_os}
 
-\begin{figure}
+The kernel sits on top of the hardware and distributes raw resources to different operating systems running on this device. Each OS is containerized and cannot access other resources except for those provided by the exokernel, as outlined in figure \ref{fig:exokernel}.
+
+\begin{figure}[!htb]
     \center
     \input{figures/exokernel.tex}
-    \caption{A visual depiction of how an Exokernel works.
-    \newline The kernel sits on top of the hardware and distributes raw resources to different operating systems running on this device. Each OS is containerized and cannot access other resources except for those provided by the exokernel.}
+    \caption{A visual depiction of how an Exokernel works.}
+    \label{fig:exokernel}
 \end{figure}
 
-\section{The C Standard library and development interface}
+\section{The C Standard Library and Development Interface}
 
 In a nutshell, no matter the programming language, a library consists of programming tools that can be used in a lot of programs.\cite[1]{the_c_stdlib} for example, take this piece of code:
 
@@ -74,28 +78,30 @@ The output of this program for the name $Gabriel$ would look like this:
     \includegraphics[width=0.75\textwidth]{figures/libc_output.png}
 \end{center}
 
-This Program utilizes the library functions $printf$, $fgets$ and $exit$ from $stdio$ and $stdlib$ to interact with the user. The special thing about these libraries, however, is that they are part of the \textbf{C standard library}. This is an interface standardized by \textbf{ANSI}, the American National Standards Institute, and \textbf{ISO}, the International Standards Organization.\cite[3]{the_c_stdlib}
+This Program utilizes the library functions $printf$, $fgets$ and $exit$ from $stdio$ and $stdlib$ to interact with the user. The special thing about these libraries, however, is that they are part of the \textbf{C standard library}. This is an interface standardized by \textbf{ANSI}, the \textit{American National Standards Institute}, and \textbf{ISO}, the \textit{International Standards Organization}.\cite[3]{the_c_stdlib}
 
-In a normal programming project, one would utilize the standard library which is already present on the host system. On Windows, this would be shipped in the $win32$ folder. On UNIX-like system such as GNU/Linux, it is common to have a version of $glibc$ present.
+In a normal programming project, one would utilize the standard library which is already present on the host system. On Windows, this would be shipped in the \textit{win32} folder. On UNIX-like system such as GNU/Linux, the C standard library called \textit{glibc} normally is in use.
 
-Now, why do programs need libraries? Instead of relying on for instance $memcpy$ from $string.h$, could a programmer implement said function instead of calling it? This would be totally possible. This is completely possible, yet very unpractical since at some point of a project it would mean reimplementing the complete library. However, when writing an operating system from the ground up, this standard has to be implemented before it can be used.\cite[190]{ansi2005iso}
+Now, why do programs need libraries? Instead of relying on instance $memcpy$ from $string.h$, could a programmer implement said function instead of calling it? This would be totally possible. This is completely possible, yet very unpractical since at some point of a project it would mean reimplementing the complete library. However, when writing an operating system from the ground up, this standard has to be implemented before it can be used.\cite[190]{ansi2005iso}
 
 When designing and developing a custom operating system, programmers typically write their own implementation of the C standard library as long as porting $glibc$ is not feasible. \bigskip
 
 \textbf{Libk}
 
-$Libk$, also known as the kernel library, is an extension of the C library. When the OS is interacting in kernel mode as seen in chapter \ref{the_kernel}, it needs to handle some functions and especially errors differently than programs in user mode. $abort$ is a good example for this. When a non-kernel program calls said libc function, the program ends. The host system is notified that said program terminated unsuccessfully.\cite[364-365]{ansi2005iso} However, when $abort$ is called in kernel mode through libk, a kernel panic occurs and the system halts since the host system cannot return unsuccessful termination to anyone other than the user.
+$Libk$, also known as the kernel library, is an extension of the C library. When the OS is interacting in kernel mode as seen in chapter \ref{the_kernel}, it needs to handle some functions and especially errors differently than programs in user mode.
+
+$abort$ is a good example for this. When a non-kernel program calls said libc function, the program ends. The host system is notified that said program terminated unsuccessfully.\cite[364-365]{ansi2005iso} However, when $abort$ is called in kernel mode through libk, a kernel panic occurs and the system halts since the host system cannot return on unsuccessful termination to anyone other than the user.
 
 \section{Drivers and Abstractions}
 
-Device drivers play another crucial role in an operating system. Their job is to abstract devices to fit to a programming interface. Therefore, a driver is used to \q{translate} inputs from this interface to how the device actually understands commands.\cite[1]{corbetlinuxdrivers} Hardware, and in turn devices, are ugly. At least from a programming perspective. Due to technology evolving over the time, standards tend to be very inconsistent and too different to uniform on a hardware level without being incompatible with old versions. Drivers uniform this by turning the \q{ugly details} of how a device actually works into \q{beautiful} abstractions. By turning these devices into abstractions, the device driver turns \q{[...] a nearly impossible task into two managable ones.}\cite[4]{tanenbaum_modern_os} These tasks are turning the device into smart abstractions and using those to perform the task.
+Device drivers play another crucial role in an operating system. Their job is to abstract devices to fit to a programming interface. Therefore, a driver is used to \q{translate} input from this interface to how the device actually understands commands.\cite[1]{corbetlinuxdrivers} Hardware, and in turn devices, are ugly. At least from a programming perspective. Due to technology evolving over time, standards tend to be very inconsistent and too different to uniform on a hardware level without being incompatible with old versions. Drivers uniform this by turning the \q{ugly details} of how a device actually works into \q{beautiful} abstractions. By turning these devices into abstractions, the device driver turns \q{[...] a nearly impossible task into two managable ones.}\cite[4]{tanenbaum_modern_os} These tasks are turning the device into smart abstractions and using those to perform the task.
 
-For example, a file system does not want to care about which type of hard disk it is installed on. In this case, the operating systems looks for a driver suitable for this storage device. If it does not find the specific driver installed, the OS tries to use a generic one that could work.
+For example, a file system does not want to care about which type of hard disk it is installed on, it just wants disk sector provided to write to. In this case, the operating systems looks for a driver suitable for this storage device. If it does not find the specific driver installed, the OS tries to use a generic one that could work. \cfcite[4]{tanenbaum_modern_os}
 
-The most important abstraction in modern operating system is something that the average computer user interacts with almost daily: files. Files are an abstraction of disk sectors, having a file system managing where to put data.\cite[4]{tanenbaum_modern_os} \bigskip
+The most important abstraction in modern operating system is something that the average computer user interacts with almost daily: files. Files are an abstraction of disk sectors, having a file system managing where to put data. \cfcite[4]{tanenbaum_modern_os} \bigskip
 
 \textbf{The difference between abstraction and user interface}
 
-Abstractions and user interfaces can be easy to mix up, but live in very different layers of the operating system. As discussed before, abstractions are used by drivers to provide a clean interface for other programs. \textbf{User} interfaces, however, are these programs. Their job is to interact with the user. A web browser, for example, is a user interface to be able to interact with the abstraction that is the internet. Everything that a user can see on their screen is part of a user interface, let it be a file browser, text editor or even the desktop environment.\cite[5]{tanenbaum_modern_os}
+Abstractions and user interfaces can be easily mixed, but live in very different layers of the operating system. As discussed before, abstractions are used by drivers to provide a clean interface for other programs. \textit{User interfaces}, however, are these programs. Their job is to interact with the user. A web browser, for example, is a user interface to be able to interact with the abstraction that is the internet. Everything that a user can see on their screen is part of a user interface, let it be a file browser, text editor or even the desktop environment. \cfcite[5]{tanenbaum_modern_os}
 
 % TODO: maybe add another section for user space?

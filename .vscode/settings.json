@@ -11,8 +11,11 @@
         "bootloaders",
         "Exokernel",
         "Exokernels",
+        "fgets",
         "microkernel",
         "Minix",
-        "Skift"
+        "Skift",
+        "stdlib",
+        "Tanenbaum"
     ]
 }

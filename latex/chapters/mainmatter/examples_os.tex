@@ -51,26 +51,47 @@ This is a very popular variant of the UNIX (Uniplexed Information Computing Syst
 
 Linux, on its most basic level, employs the same infrastructure as other UNIX-compliant operating systems. For example, system calls from other UNIX systems are also implemented in Linux. This helps programs which were not specifically written with Linux in mind to be able to be ported to this operating system. \cfcite[713-714]{tanenbaum_modern_os}
 
-While Linux has become more and more user friendly over the years, it is still a minority compared to more \q{mainstream} operating systems such as Windows and OS X. \cfcite{OS_market_share} This is because the operating system is designed with developers in mind. This user base typically knows their computer intimately and can therefore be presented with less intuitive user interfaces. \cfcite[723]{tanenbaum_modern_os} A fitting example for this is the difference between installing Windows 11 and the Linux flavor \q{Arch Linux} as outlined in 
+While Linux has become more and more user friendly over the years, it is still a minority compared to more \q{mainstream} operating systems such as Windows and OS X. \cfcite{OS_market_share} This is because the operating system is designed with developers in mind. This user base typically knows their computer intimately and can therefore be presented with less intuitive user interfaces. \cfcite[723]{tanenbaum_modern_os} A fitting example for this is the difference between installing Windows 11 and the Linux flavor \q{Arch Linux} as outlined in figure \ref{fig:arch_vs_windows}. The difference is substantial. Windows presents the user with a very straightforward interface to install the operating system. On the other hand, Arch Linux drops the user into a terminal session with superficial instructions on how to connect to the internet and how to access the installation tutorial.
 
-\begin{figure}
+\begin{figure}[!htb]
     \center
     \includegraphics[width=0.7\textwidth]{figures/ui_archlinux.png}
     \includegraphics[width=0.7\textwidth]{figures/ui_win11.png}
-    \caption{The installation interface of Arch Linux as opposed to Windows 11. \cite{archiso}\cite{win11_install}
-    \newline The difference is substantial. Windows presents the user with a very straightforward interface to install the operating system. On the other hand, Arch Linux drops the user into a terminal session with superficial instructions on how to connect to the internet and how to access the installation tutorial.
-    }
+    \caption{The installation interface of Arch Linux as opposed to Windows 11. \cite{archiso}\cite{win11_install}}
+    \label{fig:arch_vs_windows}
 \end{figure}
+\bigskip
+
+\textbf{FreeBSD}
+
+\begin{quote}
+    FreeBSD is an Open Source, standards-compliant Unix-like operating system for x86 (both 32 and 64 bit), ARM, AArch64, RISC-V, POWER, and PowerPC computers. It provides all the features that are nowadays taken for granted, such as preemptive multitasking, memory protection, virtual memory, multi-user facilities, SMP support, all the Open Source development tools for different languages and frameworks, and desktop features centered around X Window System, KDE, or GNOME. \cfcite[19]{freebsd_handbook}
+\end{quote} 
+
+There are many similarities between FreeBSD and Linux. Both follow the monolithic kernel model, as explained in chapter \ref{monolithic}. That being said, FreeBSD tries to closely follow the UNIX philosophy by constructing its kernel to be more modular instead of relying on hardcoded behavior. \cfcite[20]{freebsd_handbook} Furthermore, instead of just being a kernel, FreeBSD is a complete operating system with its own ecosystem.
+
+Another big difference between Linux and FreeBSD are their respective licenses. While Linux is licensed under the \textit{GNU General Public License, Version 2} (GPL-2.0), FreeBSD uses a \textit{Liberal Open Source License}, which allows use of the operating system in both Open Source projects and commercial, Closed Source products. \cfcite[19]{freebsd_handbook}
 
 \bigskip
-\textbf{FreeBSD}
 
 \textbf{Minix}
 
-\section{Home-made/Hobbyist Operating Systems}
+Minix is a complete UNIX-like operating system. It was originally developed by Andrew S. Tanenbaum at \textit{Vrije Universiteit} in 1987 for educational purposes. Since then the project has accumulated more contributors. The kernel follows the philosophy of a microkernel (see \ref{microkernel}). Up until version six, the source code of the original UNIX was freely available. A lot of universities used this code to teach students about computers. However, after seeing the commercial value of it, its publishers, \textit{AT\&T} restricted access to the source code for education. This was the incentive of creating Minix, an educational operating system with a less restrictive license. \cfcite[16]{tanenbaum_os_design}
+
+\section{Home-Made/Hobbyist Operating Systems}
+
+This section mostly covers recent and experimental operating systems. All of these are not meant for regular use, since most of them have not been time tested or are deemed unstable. \bigskip
 
 \textbf{SerenityOS}
 
-\textbf{ReactOS}
+ReactOS is an operating system that is designed to be compatible with Windows (see chapter \ref{windows}). While ReactOS can run MS-DOS era executables, its main goal is to be compatible with early 2000s versions of Windows NT. \cfcite{reactos} The project
+\begin{quote}
+    [...] is the only complete implementation of an NT kernel outside of the Microsoft campus, and unless you work on the Windows kernel team, it's the only way to get involved with the development of an NT kernel and further your knowledge on this remarkable piece of engineering. \cite{reactos}
+\end{quote}
 
-\textbf{SkiftOS}
+ReactOS follows the structure of Microsoft's NT kernel. The goal of ReactOS is to completely reimplement this kernel including an operating system with an open source license. ReactOS is, like Linux, licensed under the \textit{GNU General Public License}. \cfcite{reactos}
+
+\bigskip
+\textbf{skiftOS}
+
+SkiftOS is a relatively young operating system. Its ecosystem is centered around modernity, simplicity and modularity. Therefore it also does not surprise that the operating system works on top of a microkernel (see chapter \ref{microkernel}). The operating system is divided into multiple modules. These include a kernel, desktop environment, UI framework and an own build system. Components of this operating system \q{[...] are designed to be as self-contained as possible, encouraging customization and experimentation.} \cite{skiftos} \cfcite{skiftos} 
