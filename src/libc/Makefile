@@ -40,6 +40,7 @@ string/memmove.o \
 string/memset.o \
 string/strlen.o \
 string/strncpy.o \
+sys/io.o \
 
 HOSTEDOBJS=\
 $(ARCH_HOSTEDOBJS) \

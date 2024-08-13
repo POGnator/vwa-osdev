@@ -4,6 +4,7 @@
 #include <string.h>
 
 #include <kernel/tty.h>
+#include <sys/io.h>
 
 #include "vga.h"
 
@@ -36,6 +37,11 @@ void terminal_setcolor(uint8_t color) {
 void terminal_putentryat(unsigned char c, uint8_t color, size_t x, size_t y) {
 	const size_t index = y * VGA_WIDTH + x;
 	terminal_buffer[index] = vga_entry(c, color);
+
+	outb(0x3D4, 0x0F);
+	outb(0x3D5, (uint8_t) ((index+1) & 0xFF));
+	outb(0x3D4, 0x0E);
+	outb(0x3D5, (uint8_t) (((index+1) >> 8) & 0xFF));
 }
 
 void terminal_putchar(char c) {
