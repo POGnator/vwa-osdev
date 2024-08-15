@@ -2,5 +2,5 @@
 
 void hcf(void) {
     printf("\nExited kmain! Halting...");
-    for(;;);
+    while(1) asm("hlt");
 }

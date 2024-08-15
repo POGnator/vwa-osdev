@@ -4,6 +4,7 @@
 #include <stdio.h>
 #include <string.h>
 #include <stdlib.h>
+#include <stdint.h>
 
 static bool print(const char* data, size_t length) {
 	const unsigned char* bytes = (const unsigned char*) data;
@@ -77,9 +78,9 @@ int printf(const char* restrict format, ...) {
 			written += len;
 		} else if (*format == 'x') {
 			format++;
-			const int num = va_arg(parameters, const int);
+			uint64_t num = va_arg(parameters, uint64_t);
 			char* str;
-			itoa(num, str, 0x10);
+			u64tohex(num, str);
 			size_t len = strlen(str);
 			if (maxrem < len) {
 				// TODO: Set errno to EOVERFLOW.

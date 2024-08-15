@@ -1,30 +1,52 @@
 #include <stddef.h>
 #include <string.h>
+#include <stdint.h>
+#include <stdio.h>
+
+char* reverse(char* str, int len) {
+    for (int i = 0, j = len - 1; i <= j; i++, j--) {
+        char c = str[i];
+        str[i] = str[j];
+        str[j] = c;
+    }
+    return str;
+}
 
 char* itoa(int value, char* str, int base) {
-            int div = 1;
-            int i = 0;
-            if(value < 0) {
-                value = value * -1;
-                str[0] = '-';
-                itoa(value, str+1, base);
-                return str;
-            }
-            while(div <= value) {
-                if((value / div) % base > 9) {
-                    str[i] = 'W' + (value / div) % base;
-                } else {
-                    str[i] = '0' + (value / div) % base;
-                }
-                div*=base;
-                i++;
-            }
-            str[i] = 0;
-            int len = strlen(str);
-            for (int i = 0, j = len - 1; i <= j; i++, j--) {
-                char c = str[i];
-                str[i] = str[j];
-                str[j] = c;
-            }
+    int div = 1;
+    int i = 0;
+    if(value < 0) {
+        value = value * -1;
+        str[0] = '-';
+        itoa(value, str+1, base);
+        return str;
+    }
+    while(div <= value) {
+        if((value / div) % base > 9) {
+            str[i] = 'W' + (value / div) % base;
+        } else {
+            str[i] = '0' + (value / div) % base;
+        }
+        div*=base;
+        i++;
+    }
+    str[i] = 0;
+    reverse(str, strlen(str));
+    return str;
+}
+
+// Unsigned 64-bit to hex string
+char* u64tohex(uint64_t value, char* str) {
+    // 0xffffffffffffffff is the maximum value
+    for(int i = 0; i < 16; i++) {
+        if((value & 0xf ) > 9) {
+            str[i] = 'W' + (value & 0xf);
+        } else {
+            str[i] = '0' + (value & 0xf);
+        }
+        value >>= 4;
+    }
+    reverse(str, 16);
+    str[16] = '\0';
     return str;
 }

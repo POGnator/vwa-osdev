@@ -5,5 +5,17 @@
         "stddef.h": "c",
         "cdefs.h": "c",
         "tty.h": "c"
-    }
+    },
+    "cSpell.words": [
+        "bootloader",
+        "bootloaders",
+        "Exokernel",
+        "Exokernels",
+        "fgets",
+        "microkernel",
+        "Minix",
+        "Skift",
+        "stdlib",
+        "Tanenbaum"
+    ]
 }

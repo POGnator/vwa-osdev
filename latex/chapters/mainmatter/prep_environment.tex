@@ -1,0 +1,73 @@
+%
+% Preparing Your Environment
+%
+
+\label{ch.prep_environment}
+Before being able to start working on your new Operating System, you need to make a choice which tools to use.
+
+\section{Programming Languages}
+\label{ch:langs}
+
+Just like with any other coding project, one must choose a language. While there are quite a lot of options available\cite{tiobeindex}, not every single one is suitable for writing low-level software. This may be due to insufficient access to hardware or because of performance issues. Let us demonstrate this on a simple example, comparing Python to the C programming language:
+
+\lstset{language=Python}
+\begin{lstlisting}
+for i in range(5):
+    print(f"Hello {i} times")
+\end{lstlisting}
+\lstset{language=C}
+
+This Python code runs in 0.013 seconds, while its C counterpart,
+
+\begin{lstlisting}
+#include <stdio.h>
+int main(int argc, char** argv) {
+    for(int i = 0; i < 5; i++) {
+        printf("Hello %i times\n", i);
+    }
+}    
+\end{lstlisting}
+
+Only takes 0.001 seconds. While Pythons implementation is much simpler, in this case, C is 13 times faster. Since the software we are writing is depended on by our whole system, it must be very efficient. Additionally, said language's code must also be good to maintain and readable. These criteria let us rule out most options. Following are the most reasonable languages to write an OS in: \bigskip
+
+\textbf{Assembly} is the grandfather of all programming languages. You have full control of what the computer is supposed to do, since the words you type directly translate into the ones and zeros a program consists of. The huge downside of this is that programs tend to get very long and confusing.\cite{intro_to_asm} \bigskip
+
+\textbf{C} has quite a few factors speaking for itself: As we figured out before, it is extremely efficient, has a readable code structure and direct access to memory. Its minimal but extendable design fits our use case well. \bigskip
+
+\begin{quote}
+    C is a general-purpose programming language that has proven useful for a wide variety of applications. It is the primary language of the UNIX * system, and is also available in several other environments.\cite{unixtss_the_c_lang}
+\end{quote}
+
+Being the successor of C, \textbf{C++} adds a lot more complexity by being a partly object-oriented language. One thing that should be noted is that the output of the compiler, which turns source code into machine code, is not as clear as in C. Besides that, with certain precautions, C and C++ can be used in a project simultaneously.
+
+This paper will use C and as little Assembly as possible.
+
+\section{Toolchain: Compiler, Assembler and Linker}
+
+
+
+As with programming languages (see \ref{ch:langs}), deciding on the right toolchain is a crucial step towards the creation of an OS. It is used to \q{compile}, \q{assemble} and \q{link} your software. Therefore, a toolchain has three major parts: The \textit{compiler}, \textit{assembler} and \textit{linker}.
+
+A \textit{compiler} in its simplest form takes source code and translates (compiles) it into assembly instructions. First, it reads the text file that contains the code. Following the grammar of the programming language in use, the compiler creates an abstract syntax tree, or AST  for short. It includes all of the code's logic, variables and so on. In the next step of the compilation process, this AST is optimized and turned into assembly code, the language mentioned in chapter \ref{ch:langs}. This output is then sent to the assembler.
+
+\begin{figure}
+    \centering
+    \includegraphics[width=0.6\textwidth]{figures/ast.png}
+    \caption{An example of an AST.\cite{ast}
+    \newline This abstract syntax tree depicts the logic of a program which tries to find the greatest common divisor of variable $a$ and $b$.}
+    \label{fig:ast}
+\end{figure}
+
+An \textit{assembler} does what its name suggests. It turns assembly instructions into the binary format that a computer can read. This source code almost always lines up with the binary output, because at this stage, there is no optimization happening.
+
+Now to the final considerable part of a toolchain: the \textit{linker}. One might wonder to why there even is another stage. There is already an executable file, why would there be a need for a third step? Well, there are some reasons for that. Imagine you have a project with multiple source files and you want to use function $foo()$ from the file $bar.c$ in $main.c$. You would compile both files separately. Now, when executing $main.exe$, it would not be able to call $foo()$ since it would be missing a link to that implementation. That is the reason to why in the final step of a toolchain, a linker binds the program together, similar to a physical book. \cfcite{codespeed}
+
+There are quite a few toolchains available for different computer architectures, but it boils down to two major options: \textit{GNU} and \textit{Clang}. Both provide an environment for cross-compilation and support C.
+
+For this project, GNU will be used due to it being time-tested and extensively documented.
+
+\section{Development Environment and Testing}
+
+A UNIX-like environment is recommended to build as the host system. A host system is the computer you use to develop and build your own Operating System. It is possible to develop on your own OS if it is advanced enough. This process is called self-hosting and can be achieved after a lot of work.
+
+Since testing on real hardware often is not feasible, a software called Emulator is in use. It simulates how a regular computer would act. This makes it easy to test and debug in almost no time. Programs such as qemu \cite{qemu} and the Bochs emulator \cite{bochs} are popular options used in the both hobbyist and professional operating system development scene.
