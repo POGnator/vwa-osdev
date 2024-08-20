@@ -22,17 +22,18 @@ void gdt_set_entry(int index, uint32_t base, uint32_t limit, uint8_t access, uin
 uint32_t initGDT() {
     g_gdt_ptr.limit = sizeof(g_gdt) - 1;
     g_gdt_ptr.base_address = (uint32_t)g_gdt;
-
-    //gdt_set_entry(index, base, limit, access, gran);    
-    // NULL descriptor
+    // NULL segment
     gdt_set_entry(0, 0, 0, 0, 0);
-    // Kernel mode code segment
-    gdt_set_entry(1, 0x00400000, 0x003FFFFF, 0x9A, 0xC);
-    // Kernel Mode Data Segment
-    gdt_set_entry(2, 0x00800000, 0x003FFFFF, 0x92, 0xC);
-    // Task State Segment
+    // code segment
+    gdt_set_entry(1, 0, 0xFFFFFFFF, 0x9A, 0xCF);
+    // data segment
+    gdt_set_entry(2, 0, 0xFFFFFFFF, 0x92, 0xCF);
+    // user code segment
     gdt_set_entry(3, 0, 0xFFFFFFFF, 0xFA, 0xCF);
+    // user data segment
+    gdt_set_entry(4, 0, 0xFFFFFFFF, 0xF2, 0xCF);
 
     loadGDT((uint32_t)&g_gdt_ptr);
-    return &g_gdt_ptr;
+    printf("g_gdt_ptr: 0x%x\n", &g_gdt_ptr);
+    return (uint32_t)&g_gdt_ptr;
 }

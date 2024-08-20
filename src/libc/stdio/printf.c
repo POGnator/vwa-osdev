@@ -7,9 +7,9 @@
 #include <stdint.h>
 
 static bool print(const char* data, size_t length) {
-	const unsigned char* bytes = (const unsigned char*) data;
+	// const unsigned char* bytes = (const unsigned char*) data;
 	for (size_t i = 0; i < length; i++)
-		if (putchar(bytes[i]) == EOF)
+		if (putchar(data[i]) == EOF)
 			return false;
 	return true;
 }
@@ -80,7 +80,7 @@ int printf(const char* restrict format, ...) {
 			format++;
 			uint64_t num = va_arg(parameters, uint64_t);
 			char* str;
-			u64tohex(num, str);
+			valtohex(num, str, 8);
 			size_t len = strlen(str);
 			if (maxrem < len) {
 				// TODO: Set errno to EOVERFLOW.

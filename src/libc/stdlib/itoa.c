@@ -35,10 +35,9 @@ char* itoa(int value, char* str, int base) {
     return str;
 }
 
-// Unsigned 64-bit to hex string
-char* u64tohex(uint64_t value, char* str) {
-    // 0xffffffffffffffff is the maximum value
-    for(int i = 0; i < 16; i++) {
+// Value to hex
+char* valtohex(uint64_t value, char* str, int len) {
+    for(int i = 0; i < len; i++) {
         if((value & 0xf ) > 9) {
             str[i] = 'W' + (value & 0xf);
         } else {
@@ -46,7 +45,7 @@ char* u64tohex(uint64_t value, char* str) {
         }
         value >>= 4;
     }
-    reverse(str, 16);
-    str[16] = '\0';
+    reverse(str, len);
+    str[len] = '\0';
     return str;
 }

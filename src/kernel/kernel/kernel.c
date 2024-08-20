@@ -2,14 +2,20 @@
 #include <stdint.h>
 
 #include <kernel/tty.h>
+#include <kernel/gdt.h>
+#include <kernel/idt.h>
 #include <sys/io.h>
 #include <driver/keyboard.h>
 //#include <vwaos/lorem.h>
 
 void kmain(void) {
 	terminal_initialize();
-	printf("Initialized Terminal\n");
-	uint64_t deadbeef = 9999999999;
-	printf("keycode: 0x%x\n", get_keycode());
-	
+	puts("Initialized Terminal");
+	initGDT();
+	puts("Initialized GDT");
+	// printf("Zero: 0x%x\n", 0);
+	initIDT();
+	int x = 5;
+	int y = 0;
+	printf("%i", x/y);
 }

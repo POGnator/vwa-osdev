@@ -3,6 +3,7 @@
 #define KEYBOARD_PORT 0x60
 
 char get_keycode();
+char get_char(uint8_t code);
 
 #define KEY_A 0x1E
 #define KEY_B 0x30

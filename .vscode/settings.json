@@ -4,7 +4,8 @@
         "stdint.h": "c",
         "stddef.h": "c",
         "cdefs.h": "c",
-        "tty.h": "c"
+        "tty.h": "c",
+        "gdt.h": "c"
     },
     "cSpell.words": [
         "bootloader",

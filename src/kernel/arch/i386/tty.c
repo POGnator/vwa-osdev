@@ -18,6 +18,10 @@ static uint8_t terminal_color;
 static uint16_t* terminal_buffer;
 
 void terminal_initialize(void) {
+	outb(0x3D4, 0x0F);
+	outb(0x3D5, (uint8_t) 0);
+	outb(0x3D4, 0x0E);
+	outb(0x3D5, (uint8_t) 0);
 	terminal_row = 0;
 	terminal_column = 0;
 	terminal_color = vga_entry_color(VGA_COLOR_LIGHT_GREY, VGA_COLOR_BLACK);
