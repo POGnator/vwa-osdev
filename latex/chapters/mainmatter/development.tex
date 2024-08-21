@@ -1,3 +1,40 @@
 After the previous chapters, we know a lot about what an operating system actually is (see chapter \ref{ch:what_is_os}), our development environment (see chapter \ref{ch:prep_environment}) and what an operating system consists of (see chapter \ref{ch:basic_elements}). Now it is the time to start developing your own operating system. 
 
-\section{}
+\section{Structuring the Project}
+
+Operating systems tend to be quite big projects. The Linux \textbf{kernel} alone weighs in at around 29.5 million lines of code! \cfcite{linux_repo} This code would be horrible to maintain if it did not have any standards for how to name files and folders and where to place them. Therefore, developers should commit themselves to a fixed structure as early into programming their operating system as possible.
+
+Following file tree is a possible example for structuring a minimal kernel and operating system, roughly following the folder structure as in Jonas Termansen's \textit{Meaty Skeleton} \cfcite{meaty_skeleton}:
+
+\begin{forest}
+    for tree={font=\sffamily, grow'=0,
+    folder indent=.9em, folder icons,
+    edge=densely dotted}
+    [vwaos/src
+      [kernel
+          [driver
+            [keyboard.c, is file]
+            [...]]
+          [include]
+          [boot]
+          [...]
+          [kernel.c, is file]
+          [Makefile, is file]]
+      [libc
+          [include]
+          [stdio]
+          [stdlib]
+          [string]
+          [...]
+          [Makefile, is file]]
+      [build.sh, is file]
+    ]
+\end{forest}
+
+\textbf{vwaos/src}: This is the folder in which the project resides. In this case, \textit{src} stands for source as in source code and \textit{vwaos} is the name of the project. \bigskip
+
+\textbf{kernel}: This folder includes all files that are relevant to the kernel. \textit{kernel.c} is the main file that controls initial processes. In this example, the operating system follows a monolithic (see \ref{monolithic}) design, which is the reason to why drivers, for example a keyboard driver, live inside of the kernel directory. \bigskip
+
+\textbf{libc}: As shown in chapter \ref{libc}, any kind of standard library is another crucial part of an operating system. There are some reasons to why this is not a part of the kernel, one being for the sake of modularity and less repeated code. If the system had a completely independent $libk$ (which in itself is very similar to a normal $libc$) inside the kernel, there would be a lot of duplicate code, which is hard to maintain and could produce inconsistent output. Therefore, $libc$ is its own project and gets compiled both for user space ($libc$) and kernel space ($libk$). \bigskip
+
+\textbf{\textit{Makefile}s}: \cfcite{gnu_make}
