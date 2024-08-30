@@ -1,0 +1,21 @@
+Before being able to design and create your own operating system, you first must understand which parts of your digital workflow can be considered an operating system.
+
+\section{What is an Operating System?}
+
+Nowadays, almost everyone interacts with a computer (yes, smart phones are portable computers) on a daily basis. Such a system relies on a combination of hardware and software, which can be visualized as four layers stacked on top of each other. At the bottom, you first find the hardware itself. \cfcite[1]{tanenbaum_modern_os}
+
+\begin{quote}
+    A modern computer consists of one or more processors, some main memory, disks, printers, a keyboard, a mouse, a display, network interfaces, and various other  input/output devices. All in all, a complex system. \cite[1]{tanenbaum_modern_os}
+\end{quote}
+
+Hardware tends to be very complex and hard to understand. For example, the document outlining the \textit{Serial ATA} disk standard from 2011 alone is almost 720 pages long! \cfcite{sata_std} \q{If every application programmer had to understand how all these things work in detail, no code would ever get written.} \cite[1]{tanenbaum_modern_os} This is where the operating system comes into play. Its main task is to implement and unify these standards and to provide a clean interface to the layers above it. Operating systems turn the obscure and inconsistent hardware into manageable and consistent interfaces. \cfcite[4]{tanenbaum_modern_os}
+
+\section{What is not an Operating System?}
+
+After these two layers, we now enter the realm of what the average end user normally interacts with: The user interface program. It provides an interface for the user, either graphical or text-based. An example for a text-based user interface, $TUI$ for short, is the one used in most versions of $MS-DOS$ (Microsoft Disk Operating System). There, the user is presented with a command prompt to use the system. Graphical systems allow the user to start applications in a more approachable and beginner-friendly manner. These interfaces allow the execution of software of the final layer. This final layer consists of applications such as browsers. \cfcite[2-3]{tanenbaum_modern_os}
+
+While these sorts of software are very dependant on a specific operating system beneath them and vary from system to system, they are rarely considered part of the OS. In todays market, it is very hard to pin down where to draw the line separating the operating system and its applications. A simple way to distinguish between those two types of software would be to look at if the code is running in a privileged mode (the OS) or an unprivileged mode (system applications). However, some kernel models such as the $Microkernel$ as outlined in section \ref{microkernel} blur these boundaries. \cfcite[3-4]{tanenbaum_modern_os}
+
+There is not an absolute answer to what an operating system can or cannot be. In fact, not even kernel models as shown in chapter \ref{the_kernel} $exactly$ define those details. This is the reason to why when considering to develop an operating system, a great amount of time must go into a careful and in-depth design process to avoid rewriting great parts of the codebase.
+
+\section{Why Does Not Everyone Write their Own Operating System?}
