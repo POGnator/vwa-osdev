@@ -16,6 +16,16 @@ After these two layers, we now enter the realm of what the average end user norm
 
 While these sorts of software are very dependant on a specific operating system beneath them and vary from system to system, they are rarely considered part of the OS. In todays market, it is very hard to pin down where to draw the line separating the operating system and its applications. A simple way to distinguish between those two types of software would be to look at if the code is running in a privileged mode (the OS) or an unprivileged mode (system applications). However, some kernel models such as the $Microkernel$ as outlined in section \ref{microkernel} blur these boundaries. \cfcite[3-4]{tanenbaum_modern_os}
 
-There is not an absolute answer to what an operating system can or cannot be. In fact, not even kernel models as shown in chapter \ref{the_kernel} $exactly$ define those details. This is the reason to why when considering to develop an operating system, a great amount of time must go into a careful and in-depth design process to avoid rewriting great parts of the codebase.
+There is not an absolute answer to what an operating system can or cannot be. In fact, not even kernel models as shown in chapter \ref{the_kernel} $exactly$ define those details. Every project has to decide for itself how to structure its software. This is the reason to why when considering to develop an operating system, a great amount of time must go into a careful and in-depth design process to avoid rewriting great parts of the codebase.
 
 \section{Why Does Not Everyone Write their Own Operating System?}
+
+After learning about operating systems, among other questions, one might ask themselves why developers often do not write their own operating systems. There are a few reasons to this.
+
+% Skill, it's hard
+\textbf{Skill:} One of the leading reasons to why the average developer does not use their homemade operating system is that programming on bare metal hardware without a software stack beneath is very hard. Being used to only be able to compute basic numeric values in a few minutes, old computers did not even require operating systems. Fast forward to today, and hardware has become quite a bit more sophisticated. While being way faster and more efficient in what they are doing, this also comes with having to understand complex concepts. \cfcite[6-19]{tanenbaum_modern_os} An example for this is the \textit{Interrupt Descriptor Table} (IDT) on Intel's x86 processor architecture. On modern software of this architecture, it is an essential part of every slightly usable operating system, because it catches and handles errors on runtime. Without an implementation of the IDT, faulty software running on the operating system would cause the whole system to crash, no matter the kernel model as shown in chapter \ref{the_kernel}. \cfcite[3186-3187]{intel_manual} \bigskip
+
+% Time, takes a long time
+\textbf{Time:} Going in hand in hand with the previous point, the time required by such a project is also an important factor. 
+% Compatibility
+% Lack of ecosystem
