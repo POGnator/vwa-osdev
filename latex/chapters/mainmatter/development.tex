@@ -43,7 +43,7 @@ Following file tree is a possible example for structuring a minimal kernel and o
     Make figures out automatically which files it needs to update, based on which source files have changed. It also automatically determines the proper order for updating files, in case one non-source file depends on another non-source file.\cite{gnu_make}
 \end{quote}
 
-Make is not limited to a specific programming language, which makes it a very versatile tool. \cfcite{gnu_make}\bigskip
+Make is not limited to a specific programming language, which turns it into a very versatile tool. In fact, a lot of repetitive tasks on a computer can be automated by Make. \cfcite{gnu_make}\bigskip
 
 \textbf{build.sh}: This file contains a simple shell script whose job is to go into every folder, look for a $Makefile$ and, if it exists, run $make$ on it. If added to the script, it can also automatically run the newly built operating system under an emulator mentioned in chapter \ref{emulator}.
 

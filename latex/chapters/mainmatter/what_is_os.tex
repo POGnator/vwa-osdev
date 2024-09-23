@@ -2,17 +2,23 @@ Before being able to design and create your own operating system, you first must
 
 \section{What is an Operating System?}
 
-Nowadays, almost everyone interacts with a computer (yes, smart phones are portable computers) on a daily basis. Such a system relies on a combination of hardware and software, which can be visualized as four layers stacked on top of each other. At the bottom, you first find the hardware itself. \cfcite[1]{tanenbaum_modern_os}
+Nowadays, almost everyone interacts with a computer (yes, smart phones count as portable computers) on a daily basis. Such a system relies on a combination of hardware and software, which can be visualized as four layers stacked on top of each other. At the bottom, you first find the bare hardware. \cfcite[1]{tanenbaum_modern_os}
 
 \begin{quote}
     A modern computer consists of one or more processors, some main memory, disks, printers, a keyboard, a mouse, a display, network interfaces, and various other  input/output devices. All in all, a complex system. \cite[1]{tanenbaum_modern_os}
 \end{quote}
 
-Hardware tends to be very complex and hard to understand. For example, the document outlining the \textit{Serial ATA} disk standard from 2011 alone is almost 720 pages long! \cfcite{sata_std} \q{If every application programmer had to understand how all these things work in detail, no code would ever get written.} \cite[1]{tanenbaum_modern_os} This is where the operating system comes into play. Its main task is to implement and unify these standards and to provide a clean interface to the layers above it. Operating systems turn the obscure and inconsistent hardware into manageable and consistent interfaces. \cfcite[4]{tanenbaum_modern_os}
+Hardware tends to be very complex and hard to understand. For example, the document outlining the \textit{Serial ATA} disk standard from 2011 alone is almost 720 pages long! \cfcite{sata_std} \q{If every application programmer had to understand how all these things work in detail, no code would ever get written.} \cite[1]{tanenbaum_modern_os} This is where the operating system comes into play. Its main task is to implement and unify these standards and to provide a clean interface to the layers above it. Operating systems turn the obscure and inconsistent hardware into manageable and consistent interfaces that developers can use to build high-level software. \cfcite[4]{tanenbaum_modern_os}
+
+A very important part of modern operating systems is its ability to multitask and to provide a platform. For example, a user wants to look something up on the internet while writing an essay. Without operating systems as we know them, this workflow could look like this: First, shutting down the word processor (and in turn the computer), switching to the internet browser program, looking up the desired information, repeating the last step and then continue writing. As one can probably imagine, working like this would be very tedious. Luckily, operating systems allow multitasking and spare the user from this process. \cfcite[6]{tanenbaum_modern_os}
+
+\begin{quote}
+    Resource management includes multiplexing (sharing) resources in two different ways: In time and in space. When a resource is time multiplexed, different programs or users take turns using it. First one of them gets to use the resource, then another, and so on. For example, with only one CPU and multiple programs that want to run on it, the operating system first allocates the CPU to one program, then, after it has run long enough, another program gets to use the CPU, then another, and then eventually the first one again. \cite[6]{tanenbaum_modern_os}
+\end{quote}
 
 \section{What is not an Operating System?}
 
-After these two layers, we now enter the realm of what the average end user normally interacts with: The user interface program. It provides an interface for the user, either graphical or text-based. An example for a text-based user interface, $TUI$ for short, is the one used in most versions of $MS-DOS$ (Microsoft Disk Operating System). There, the user is presented with a command prompt to use the system. Graphical systems allow the user to start applications in a more approachable and beginner-friendly manner. These interfaces allow the execution of software of the final layer. This final layer consists of applications such as browsers. \cfcite[2-3]{tanenbaum_modern_os}
+After these two layers, we now enter the realm of what the average end user normally interacts with: The user interface program. It provides an interface for the user, either graphical or text-based. An example for a text-based user interface, $TUI$ for short, is the one used in most versions of $MS-DOS$ (Microsoft Disk Operating System). There, the user is presented with a command prompt to use the system. Graphical systems allow the user to start applications in a more approachable and beginner-friendly manner. These interfaces allow the execution of software of the final layer. This final layer consists of applications such as browsers and file explorers. Since this is the most interactive layer, a lot of end users believe it to be the whole computer, which is untrue. In operating systems, similar to cars, a lot is hidden from the user. \cfcite[2-3]{tanenbaum_modern_os}
 
 While these sorts of software are very dependant on a specific operating system beneath them and vary from system to system, they are rarely considered part of the OS. In todays market, it is very hard to pin down where to draw the line separating the operating system and its applications. A simple way to distinguish between those two types of software would be to look at if the code is running in a privileged mode (the OS) or an unprivileged mode (system applications). However, some kernel models such as the $Microkernel$ as outlined in section \ref{microkernel} blur these boundaries. \cfcite[3-4]{tanenbaum_modern_os}
 
@@ -20,7 +26,7 @@ There is not an absolute answer to what an operating system can or cannot be. In
 
 \section{Why Does Not Everyone Write their Own Operating System?}
 
-After learning about operating systems, among other questions, one might ask themselves why developers often do not write their own operating systems. There are a few reasons to this.
+After learning about operating systems, among other questions, one might ask themselves why developers often do not write their own operating systems. There are a few reasons to this. \bigskip
 
 % Skill, it's hard
 \textbf{Skill}
