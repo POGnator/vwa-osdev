@@ -24,6 +24,13 @@ There are a lot of approaches to structuring an Operating System, and the kernel
 
 This kernel model is the most popular option, for example being used by Unix, Linux and MS-DOS. Their main trait is that the whole operating system is a standalone executable file. Every part of the kernel can interact with each other without consequences. One of the upsides to this approach is that it is very efficient. However, without incorporating restrictions, such a system can become very confusing to understand and to work on. Another possible weakness of a monolithic kernel is stability. When a service in the kernel crashes, it takes down the whole system. This happens due to the Operating System essentially being one singular program. \cfcite[63]{tanenbaum_modern_os}
 
+\begin{figure}[!htb]
+    \center
+    \input{figures/monolithic.tex}
+    \caption{A visual depiction of how a monolithic operating system works.}
+    \label{fig:monolithic}
+\end{figure}
+
 In a monolithic Operating System, programs use so-called \textit{system calls} to utilize the kernel's functionality. First, the program puts parameters for the system call into a place in memory known as the \textit{stack}. After this, the program executes an instruction which switches the processor from \textit{user mode} to \textit{kernel mode} and the system call is handled. After finishing the call, for example opening a file, the computer returns to user mode and the program resumes execution. \cfcite[63]{tanenbaum_modern_os}
 
 \begin{quote}

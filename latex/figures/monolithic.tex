@@ -1,0 +1,19 @@
+\begin{circuitikz}
+    \tikzstyle{every node}=[font=\large]
+    \draw  (4.5,10.25) rectangle (13,6);
+    \node [font=\LARGE] at (8.75,8) {Kernel};
+    \draw  (3,11.25) rectangle (14.5,4.75);
+    \node [font=\LARGE] at (8.75,10.75) {User space};
+    \node [font=\large] at (6,9.5) {Audio driver};
+    \draw [ dashed] (6,9.5) ellipse (1.25cm and 0.5cm);
+    \draw [ dashed] (11,9) ellipse (2cm and 0.5cm);
+    \node [font=\large] at (11,9) {Keyboard driver};
+    \draw [ dashed] (6.25,7) ellipse (1.5cm and 0.5cm);
+    \node [font=\large] at (6.25,7) {Task scheduler};
+    \node [font=\large] at (8.75,6.5) {System calls};
+    \draw [->, >=Stealth] (8.75,5.5) -- (8.75,7.5);
+    \draw [->, >=Stealth] (8.75,8.25) -- (9.25,8.75);
+    \draw [->, >=Stealth] (10.5,8.5) -- (10.5,5.5);
+    \draw [ dashed] (9.75,5.25) ellipse (1.5cm and 0.25cm);
+    \node [font=\large] at (9.75,5.25) {App};
+\end{circuitikz}

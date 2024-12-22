@@ -24,6 +24,13 @@ While these sorts of software are very dependant on a specific operating system 
 
 There is not an absolute answer to what an operating system can or cannot be. In fact, not even kernel models as shown in chapter \ref{the_kernel} $exactly$ define those details. Every project has to decide for itself how to structure its software. This is the reason to why when considering to develop an operating system, a great amount of time must go into a careful and in-depth design process to avoid rewriting great parts of the codebase.
 
+\begin{figure}[!htb]
+    \center
+    \input{figures/techstack.tex}
+    \caption{A depiction of how hardware and software are stacked upon each other}
+    \label{fig:techstack}
+\end{figure}
+
 \section{Why Does Not Everyone Write their Own Operating System?}
 
 After learning about operating systems, among other questions, one might ask themselves why developers often do not write their own operating systems. There are a few reasons to this. \bigskip
@@ -36,7 +43,13 @@ One of the leading reasons to why the average developer does not use their homem
 % Time, takes a long time
 \textbf{Time}
 
-Going in hand in hand with the previous point, the time required by such a project is also an important factor. Microsoft Windows (as outlined in chapter \ref{windows}), one of the most used operating systems of all time, has been building up on itself for more than four decades. Android (see chapter \ref{android}) is programmed on top of Linux, whose cornerstones have been set in the 1960s. Even getting close to having a modern and sufficiently advanced operating system generally takes a few years. On top of that, if the project is only maintained by one person, which in the most cases it is, the development takes longer. \bigskip
+Going in hand in hand with the previous point, the time required by such a project is also an important factor. Microsoft Windows (as outlined in chapter \ref{windows}), one of the most used operating systems of all time, has been building up on itself for more than four decades. Android (see chapter \ref{android}) is programmed on top of Linux, whose cornerstones have been set in the 1960s. Even getting close to having a modern and sufficiently advanced operating system generally takes a few years. On top of that, if the project is only maintained by one person, which in the most cases it is, the development takes longer.
+
+\begin{quote}
+    The source code of the heart of an operating system like Linux or Windows is on the order of five million lines of code or more. To conceive of what this means, think of printing out five million lines in book form, with 50 lines per page and 1000 pages per volume [...]. It would take 100 volumes to list an operating system of this size - essentially an entire bookcase. Can you imagine getting a job maintaining an operating system and on the first day having your boss bring you to a bookcase with the code and say 'Go learn that.' And this is only for the part that runs in the kernel. When essential shared libraries are included, Windows is well over 70 million lines of code or 10 to 20 bookcases. \cite[3]{tanenbaum_modern_os}
+\end{quote}
+
+\bigskip
 
 % Compatibility
 \textbf{Compatibility}
