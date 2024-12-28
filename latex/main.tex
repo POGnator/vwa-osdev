@@ -34,10 +34,12 @@
 \usepackage{amsthm}
 \usepackage{romannum}
 \usepackage{dsfont}
-\usepackage[ngerman]{babel}
+% \usepackage[ngerman]{babel}
+\usepackage[english]{babel}
 % \renewcaptionname{ngerman}{\figurename}{Abb.}
 \usepackage{bibgerm}  		 % Deutsche Bezeichnungen, Automatisches Zusammenfassen von Literaturstellen %"cite" mit biblatex nicht mehr nötig
-\usepackage[ngerman]{varioref} 
+% \usepackage[ngerman]{varioref} 
+\usepackage[english]{varioref} 
 \usepackage[T1]{fontenc}
 \usepackage[utf8]{inputenc}
 \usepackage{multirow}
@@ -140,9 +142,9 @@
 % \usepackage{graphicx}
 \usetikzlibrary{arrows}
 \usepackage[backend=biber,sorting=none,maxnames=99]{biblatex}
-\DefineBibliographyStrings{ngerman}{%
-  urlseen = {Zugriff am}
-}
+% \DefineBibliographyStrings{ngerman}{%
+%   urlseen = {Zugriff am}
+% }
 \addbibresource{references.bib}
 
 \newcommand{\q}[1]{``#1''} % Quotes
@@ -337,7 +339,7 @@
 \begin{flushright}
 \textbf{Seite}
 \end{flushright}}
-\renewcaptionname{ngerman}{\figurename}{Abb.}
+% \renewcaptionname{ngerman}{\figurename}{Abb.}
 \listoffigures
 \addcontentsline{toc}{chapter}{Abbildungsverzeichnis}
 %
