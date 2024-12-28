@@ -7,6 +7,7 @@
 Operating Systems consist of several components. This chapter aims to explain the architecture as comprehensible as possible
 
 \section{Bootloader}
+\label{bootloader}
 
 When starting a computer, the first program executed is the \textit{Basic Input Output System} or \textit{BIOS} for short. After initializing and configuring hardware, it starts the first program on a hard drive: The bootloader. Its job is to start an Operating System. However, this piece of software is very limited in size, one sector of a hard drive or 512 bytes to be exact. This is why almost all bootloaders transfer execution to a secondary bootloader. It typically resides in the first segment of a hard drive. This loader lists all available Operating Systems and lets the user choose which one to start.\cite[34-35]{tanenbaum_modern_os}
 

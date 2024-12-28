@@ -10,12 +10,11 @@
 
 void kmain(void) {
 	terminal_initialize();
-	puts("Initialized Terminal");
-	initGDT();
-	puts("Initialized GDT");
+	// puts("Initialized Terminal");
+	// initGDT();
+	// puts("Initialized GDT");
 	// printf("Zero: 0x%x\n", 0);
-	initIDT();
-	int x = 5;
-	int y = 0;
-	printf("%i", x/y);
+	// initIDT();
+	puts("Hello, World!");
+	while(1);
 }

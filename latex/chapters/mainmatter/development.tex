@@ -1,4 +1,4 @@
-After the previous chapters, we know a lot about what an operating system actually is (see chapter \ref{ch:what_is_os}), our development environment (see chapter \ref{ch:prep_environment}) and what an operating system consists of (see chapter \ref{ch:basic_elements}). Now it is the time to start developing your own operating system. 
+After the previous chapters, we have a good understanding of what an operating system actually is (see chapter \ref{ch:what_is_os}), our development environment (see chapter \ref{ch:prep_environment}) and what an operating system consists of (see chapter \ref{ch:basic_elements}). Now it is the time to start developing your own operating system. 
 
 \section{Structuring the Project}
 
@@ -45,8 +45,25 @@ Following file tree is a possible example for structuring a minimal kernel and o
 
 Make is not limited to a specific programming language, which turns it into a very versatile tool. In fact, a lot of repetitive tasks on a computer can be automated by Make. \cfcite{gnu_make}\bigskip
 
-\textbf{build.sh}: This file contains a simple shell script whose job is to go into every folder, look for a $Makefile$ and, if it exists, run $make$ on it. If added to the script, it can also automatically run the newly built operating system under an emulator mentioned in chapter \ref{emulator}.
+\textbf{build.sh}: This file contains a simple shell script whose job is to go into every folder, look for a $Makefile$ and, if it exists, run $make$ on it. If added to the script, it can also automatically run the newly built operating system under an emulator mentioned in chapter \ref{emulator}. \bigskip
 
-\section{Deciding on the scope}
+% However, even this template assumes a certain project scale, which is not in the scope of this thesis.
 
-Every project needs an initial scope. 
+\section{Hello, World!}
+
+The first challenge to overcome is to write a program which can be loaded by a bootloader (see chapter \ref{bootloader}), leave the realm of the bootloader and display a simple \q{Hello, World!} text to the user. This process varies greatly between different computers and bootloaders. The focus will be set on the \textit{i686-elf} architecture and the \textit{GRUB} bootloader. \bigskip
+
+Before the C programming language (see \ref{c}) can be used, several essential components must be set up using raw Assembly as seen in \ref{assembly}. Since this is very intricate and requires vast knowledge of the target machine, showing the code will be skipped in favor of explaining the outcome.
+
+To begin, the bootloader (seen in \ref{bootloader}) provides the operating with essential information and some limited functionality. The operating system requests this using its multiboot header. A multitude of features can be requested by setting flags. Specifically, in this case, we request a memory map and the VGA text mode. Although not present in this project, it is also possible to specify where in memory to start executing and to limit the amount of data to load into memory \cfcite[kernel/arch/i386/boot.S]{meaty_skeleton} \cfcite{multiboot}. \bigskip
+
+After having done this, the operating system is now on its own, without further aid from the bootloader. The next step is to be able to execute compiled code written in the C programming language (see chapter \ref{c}). This code has been linked in a special way to be as independent as possible and to have full control over its layout. Still, C code is in need of a kind of preprocessor that initializes a few crucial elements. First, constant (unchanged) data baked into the operating system needs to be copied from storage to memory to be able to access it later. This data includes among other things text to be printed onto the screen. The other requirements that C sets is the existence of a so called \textit{stack} -- a kind of \q{to-do list} that can be filled and emptied by the computer. With those two features set up, the operating system can be programmed to jump to C code. \cfcite[kernel/arch/i386/linker.ld]{meaty_skeleton} \cfcite[kernel/arch/i386/boot.S]{meaty_skeleton} \bigskip
+
+Up to this point, the user cannot see the work that has been done so far. This is because the OS has not sent any instructions to let text show up on the screen. This is the first crucial challenge to overcome. For this, the VGA text mode is used. Since during the boot process this mode was requested, it is ready to use. The computer is able to draw in a resolution of $80*25$ \textbf{characters} (not pixels) which are stored in memory at address $0xB8000$. This is called the text buffer. Every character also has some attributes to itself. These attributes define the fore and back color, and if the text is blinking or not. This makes the size of the character twice as big compared to a normal character. Knowing this, the operating system needs to have routines to encode both text and color to be used for VGA. As soon as data is added to the text buffer. \cfcite{VGA_text} \bigskip
+
+Using this technology, the operating system is able to print almost any text to the screen. The OS can speak!
+
+\begin{figure}
+  \includegraphics[width=0.7\textwidth]{figures/helloworld.png}
+  \caption{The current operating system running in qemu (see \cfcite{qemu})}
+\end{figure}

@@ -5,7 +5,8 @@
         "stddef.h": "c",
         "cdefs.h": "c",
         "tty.h": "c",
-        "gdt.h": "c"
+        "gdt.h": "c",
+        "vga.h": "c"
     },
     "cSpell.words": [
         "bootloader",
@@ -17,6 +18,7 @@
         "Minix",
         "Skift",
         "stdlib",
-        "Tanenbaum"
+        "Tanenbaum",
+        "vwaos"
     ]
 }

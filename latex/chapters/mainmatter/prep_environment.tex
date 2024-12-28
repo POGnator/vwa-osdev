@@ -30,8 +30,10 @@ int main(int argc, char** argv) {
 
 Only takes 0.001 seconds. While Pythons implementation is much simpler, in this case, C is 13 times faster. Since the software we are writing is depended on by our whole system, it must be very efficient. Additionally, said language's code must also be good to maintain and readable. These criteria let us rule out most options. Following are the most reasonable languages to write an OS in: \bigskip
 
+\label{assembly}
 \textbf{Assembly} is the grandfather of all programming languages. You have full control of what the computer is supposed to do, since the words you type directly translate into the ones and zeros a program consists of. The huge downside of this is that programs tend to get very long and confusing.\cite{intro_to_asm} \bigskip
 
+\label{c}
 \textbf{C} has quite a few factors speaking for itself: As we figured out before, it is extremely efficient, has a readable code structure and direct access to memory. Its minimal but extendable design fits our use case well. \bigskip
 
 \begin{quote}
@@ -62,9 +64,13 @@ An \textit{assembler} does what its name suggests. It turns assembly instruction
 
 Now to the final considerable part of a toolchain: the \textit{linker}. One might wonder to why there even is another stage. There is already an executable file, why would there be a need for a third step? Well, there are some reasons for that. Imagine you have a project with multiple source files and you want to use function $foo()$ from the file $bar.c$ in $main.c$. You would compile both files separately. Now, when executing $main.exe$, it would not be able to call $foo()$ since it would be missing a link to that implementation. That is the reason to why in the final step of a toolchain, a linker binds the program together, similar to a physical book. \cfcite{codespeed}
 
+\textit{Cross-compilation} is the process of producing an executable file for a computer architecture and/or operating system which differs from the compiler machine (the host). To understand to why this is necessary in some cases, it first has to be said that not all computers speak the same language. For instance, imagine you use your laptop to compile, assemble and link a program for a smart fridge. Since the fridge \q{speaks} a different language than your laptop, it (the laptop) has to use a translator so that the program runs on the fridge. This translator is called the cross-compiler.
+
 There are quite a few toolchains available for different computer architectures, but it boils down to two major options: \textit{GNU} and \textit{Clang}. Both provide an environment for cross-compilation and support C.
 
 For this project, GNU will be used due to it being time-tested and extensively documented.
+
+In most cases, the term compiling is used to describe the complete process of compiling, assembling and linking a piece of code to produce a binary file.
 
 \section{Development Environment and Testing}
 \label{emulator}
