@@ -126,7 +126,7 @@
 %% Beginn - Abbildungsverzeichniszusatz Kapitel x - Zusatz
 \usepackage{etoolbox, tocloft}
 \preto\figure{%
-  \ifnum\value{figure}=0\addtocontents{lof}{{\bfseries Kapitel \thechapter\vskip10pt}}\fi
+  \ifnum\value{figure}=0\addtocontents{lof}{{\bfseries Chapter \thechapter\vskip10pt}}\fi
 }
 %% Ende - Abbildungsverzeichniszusatz Kapitel x - Zusatz
 
@@ -185,7 +185,7 @@
 %%
 
 \frontmatter
-\addtocontents{toc}{~\hfill\textbf{Seite}\par}
+\addtocontents{toc}{~\hfill\textbf{Page}\par}
 %
 % Titelpage 
 %
@@ -324,20 +324,20 @@
 %
 % Bibliography
 %
-\chapter{Literaturverzeichnis}
-\label{chp:literaturverzeichnis}
-\addcontentsline{toc}{section}{Literaturverzeichnis der verwendeten Literatur}
-\printbibliography[notkeyword=abbildung,heading=subbibliography, title={Literaturverzeichnis der verwendeten Literatur}]
-\addcontentsline{toc}{section}{Literaturverzeichnis der Abbildungen}
-\printbibliography[heading=subbibliography, keyword=abbildung, title={Literaturverzeichnis der Abbildungen}]
+\chapter{Bibliography}
+\label{chp:Bibliography}
+\addcontentsline{toc}{section}{Bibliography of the literature used}
+\printbibliography[notkeyword=abbildung,heading=subbibliography, title={Bibliography of the literature used}]
+\addcontentsline{toc}{section}{Bibliography of the illustrations}
+\printbibliography[heading=subbibliography, keyword=abbildung, title={Bibliography of the illustrations}]
 
 %
 % List of Figures
 %
 \cleardoublepage
-\setchapterpreamble{Die in der Bildunterschrift im Textverlauf nicht ausdrücklich mit einer Quelle gekennzeichneten Abbildungen stammen aus eigener Bearbeitung.\bigskip
+\setchapterpreamble{The figures not explicitly attributed to a source in the captions throughout the text are of my own creation.\bigskip
 \begin{flushright}
-\textbf{Seite}
+\textbf{Page}
 \end{flushright}}
 % \renewcaptionname{ngerman}{\figurename}{Abb.}
 \listoffigures
