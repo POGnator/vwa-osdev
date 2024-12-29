@@ -70,3 +70,27 @@ Using this technology, the operating system is able to print almost any text to 
 
 \section{Expanding the Toolbox}
 
+Right now, the operating system can display text that has been defined in the code. However, if you try to print a number onto the screen, the results do not make sense or the program does not compile at all. For example, figure \ref{error} shows the error that comes up when trying to compile the current operating system.
+
+\begin{figure}[!htb]
+  \includegraphics[width=0.9\textwidth]{figures/error.png}
+  \caption{A compile-time error}
+  \label{error}
+\end{figure}
+
+To fix this, the functionality of $libc$ (see \ref{libc}), specifically of formatted printing, must be recreated.
+
+In computing, everything is a number. It is the job of the machine to visualize this data (text for example) to be understandable. This is where encoding standards like $ASCII$, the American Standard Code for Information Interchange, are used. In ASCII, every number from 0 to 127 represents a character. This means that if the letter \q{D} should be stored at memory location $0x50$, it would have to be filled with the number 68. When the computer is showing the character at location $0x50$ to the screen, it reads the number stored at this position and knows which letter to put onto the screen. \cfcite{ascii}\bigskip
+
+Why is this important? The operating system that has been made so far can only print predefined text but no real numbers. The work that has to be done now is to make a function that can be fed a number and print it on the screen.
+
+Numbers, digits to be specific, therefore also have a number associated with them. The number that represents the character \q{0} is 48 (Take note of this number). The remaining digits follow. Knowing this, a neat algorithm can be engineered. The function first takes the number, for example 419 and extracts its digits using division and the modulo operation. The conversion to a regular piece of text at this point is almost done. Now, in a loop, the program just needs to add 48 to each of the digits and concatenate them and the conversion is done. \cfcite{ascii}
+
+\begin{figure}[!htb]
+  \center
+  \input{figures/ascii.tex}
+  \caption{The principle of how $ASCII$ works}
+  \label{fig:ascii}
+\end{figure}
+
+With that being done, a crucial step towards diagnosing issues during further development has been taken.

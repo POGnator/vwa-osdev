@@ -14,11 +14,14 @@
         "Exokernel",
         "Exokernels",
         "fgets",
+        "libc",
         "microkernel",
         "Minix",
+        "multiboot",
         "Skift",
         "stdlib",
         "Tanenbaum",
+        "Termansen's",
         "vwaos"
     ]
 }
