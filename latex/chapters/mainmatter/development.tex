@@ -80,7 +80,7 @@ Right now, the operating system can display text that has been defined in the co
 
 To fix this, the functionality of $libc$ (see \ref{libc}), specifically of formatted printing, must be recreated.
 
-In computing, everything is a number. It is the job of the machine to visualize this data (text for example) to be understandable. This is where encoding standards like $ASCII$, the American Standard Code for Information Interchange, are used. In ASCII, every number from 0 to 127 represents a character. This means that if the letter \q{D} should be stored at memory location $0x50$, it would have to be filled with the number 68. When the computer is showing the character at location $0x50$ to the screen, it reads the number stored at this position and knows which letter to put onto the screen. \cfcite{ascii}\bigskip
+In computing, everything is a number. It is the job of the machine to visualize this data (text for example) to be understandable. This is where encoding standards like \textit{ASCII}, the American Standard Code for Information Interchange, are used. In ASCII, every number from 0 to 127 represents a character. This means that if the letter \q{D} should be stored at memory location $0x50$, it would have to be filled with the number 68. When the computer is showing the character at location $0x50$ to the screen, it reads the number stored at this position and knows which letter to put onto the screen. \cfcite{ascii}\bigskip
 
 Why is this important? The operating system that has been made so far can only print predefined text but no real numbers. The work that has to be done now is to make a function that can be fed a number and print it on the screen.
 
@@ -89,8 +89,14 @@ Numbers, digits to be specific, therefore also have a number associated with the
 \begin{figure}[!htb]
   \center
   \input{figures/ascii.tex}
-  \caption{The principle of how $ASCII$ works}
+  \caption{The principle of how \textit{ASCII} works}
   \label{fig:ascii}
 \end{figure}
 
 With that being done, a crucial step towards diagnosing issues during further development has been taken.
+
+\section{Interacting with the Hardware}
+
+Up to this point, the operating system has only been able to display information that has been baked into it, making its output the same every time the program is run. To change this, the OS can access specialized hardware to e.g. read something from a USB-Stick or to tell the time. This section will cover the latter.
+
+A special chip on the motherboard called the Complementary Metal-Oxide-Semiconductor, \textit{CMOS} for short stores amongst other things all information about time and date. \textit{RTC}, the Real-Time Clock is the most interesting part of the chip. The instructions \textit{outb} and \textit{inb} are used to interact with this component. \textit{outb} sends some data to a device. To choose between different hardware components, the port number is used. The \textit{CMOS} always uses port $0x70$ to receive data. \textit{inb} returns data to the processor. To receive data from the CMOS, port $0x71$ must be used. \cfcite{cmos_rtc}
