@@ -4,9 +4,10 @@ PROJECTS="libc kernel"
 export MAKE=${MAKE:-make}
 export HOST=${HOST:-$(./default-host.sh)}
 
-export AR=${HOST}-ar
-export AS=${HOST}-as
-export CC=${HOST}-gcc
+export CCPATH=/root/opt/cross/bin/
+export AR=${CCPATH}${HOST}-ar
+export AS=${CCPATH}${HOST}-as
+export CC=${CCPATH}${HOST}-gcc
 
 export PREFIX=/usr
 export EXEC_PREFIX=$PREFIX

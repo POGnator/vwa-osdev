@@ -15,6 +15,11 @@ char* reverse(char* str, int len) {
 char* itoa(int value, char* str, int base) {
     int div = 1;
     int i = 0;
+    if(value == 0){
+        str[0] = '0';
+        str[1] = 0;
+        return str;
+    }
     if(value < 0) {
         value = value * -1;
         str[0] = '-';
