@@ -97,6 +97,28 @@ With that being done, a crucial step towards diagnosing issues during further de
 
 \section{Interacting with the Hardware}
 
-Up to this point, the operating system has only been able to display information that has been baked into it, making its output the same every time the program is run. To change this, the OS can access specialized hardware to e.g. read something from a USB-Stick or to tell the time. This section will cover the latter.
+Up to this point, the operating system has only been able to display information that has been baked into it, making its output the same every time the program is run. To change this, the OS can access specialized hardware to e.g. read something from a USB-Stick or to tell the time. This section will cover the latter. \bigskip
 
-A special chip on the motherboard called the Complementary Metal-Oxide-Semiconductor, \textit{CMOS} for short stores amongst other things all information about time and date. \textit{RTC}, the Real-Time Clock is the most interesting part of the chip. The instructions \textit{outb} and \textit{inb} are used to interact with this component. \textit{outb} sends some data to a device. To choose between different hardware components, the port number is used. The \textit{CMOS} always uses port $0x70$ to receive data. \textit{inb} returns data to the processor. To receive data from the CMOS, port $0x71$ must be used. \cfcite{cmos_rtc}
+A special chip on the motherboard called the Complementary Metal-Oxide-Semiconductor, \textit{CMOS} for short stores amongst other things all information about time and date. \textit{RTC}, the Real-Time Clock is the most interesting part of the chip. The instructions \textit{outb} and \textit{inb} are used to interact with this component. \textit{outb} sends some data to a device. To choose between different hardware components, the port number is used. The \textit{CMOS} always uses port $0x70$ to receive data. \textit{inb} returns data to the processor. To receive data from the CMOS, port $0x71$ must be used. To access the chip's registers (small parts of memory holding the accessible information), code can look similar to the following. The text in green describes the code. \cfcite{cmos_rtc}
+
+\lstset{language=C}
+\begin{lstlisting}  
+outb(0x70 /*port number*/, 9 /*data sent to port*/); // The number 9 is sent to the port populated by the CMOS (0x71), prompting it to fetch the data held in register 9 of the CMOS.
+int answer = inb(0x71); // After requesting data, the response is then read out from port 0x71 and saved in the variable "answer".
+\end{lstlisting}
+
+The ability to communicate with the CMOS has now been established. Now, how can a program be written to tell the time? \bigskip
+
+% Update flag
+The CMOS is a very slow chip compared to the system's main processor. When reading out a register, it might happen that it updates itself while accessing its value. This can lead to false values being saved. To prevent this, the CMOS uses the 7th bit of register 0xA to tell the user if values are being updated. If the value of this bit is 1, an update is in progress and the program should not access the value to avoid a wrong output. \cfcite{cmos_rtc}
+
+This means the program to tell the time first waits until this so-called \textit{Update in Progress-Flag} is 0, and then reads the value from an arbitrary CMOS register. \cfcite{cmos_rtc}\bigskip
+
+% which register for which time
+It is now known how to and when to talk to the CMOS. However, a big problem still remains. Which register holds which value?
+
+\textbf{Seconds} are stored in register 0x0, \textbf{minutes} in register 0x2 and \textbf{hours} in register 0x4. Register 0x6 contains the day of the week. This can have the value from 1 through 7. 0x7 represents the days of the month. 0x8 contains the current month and register 0x9 stores the current year.
+
+% what with register 1,3,5
+
+% bcd to decimal

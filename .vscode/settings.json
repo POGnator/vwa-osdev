@@ -19,6 +19,7 @@
         "microkernel",
         "Minix",
         "multiboot",
+        "outb",
         "Skift",
         "stdlib",
         "Tanenbaum",
