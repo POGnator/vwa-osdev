@@ -49,10 +49,6 @@ void kmain(void) {
 	// puts("Initialized GDT");
 	// printf("Zero: 0x%x\n", 0);
 	// initIDT();
-	// printf("\n%i.%i.%i%i %i:%i:%i\n", getTime(dayOfMonth), getTime(month), getTime(century), getTime(year), getTime(hour), getTime(minute), getTime(second));
-
-	puts("Waiting for 2025...");
-	while(getTime(year) == 24);
-	printf("Happy new year!\n");
+	printf("\n%i.%i.%i%i %i:%i:%i\n", getTime(dayOfMonth), getTime(month), getTime(century), getTime(year), getTime(hour), getTime(minute), getTime(second));
 	while(1);
 }

@@ -117,8 +117,28 @@ This means the program to tell the time first waits until this so-called \textit
 % which register for which time
 It is now known how to and when to talk to the CMOS. However, a big problem still remains. Which register holds which value?
 
-\textbf{Seconds} are stored in register 0x0, \textbf{minutes} in register 0x2 and \textbf{hours} in register 0x4. Register 0x6 contains the day of the week. This can have the value from 1 through 7. 0x7 represents the days of the month. 0x8 contains the current month and register 0x9 stores the current year.
-
-% what with register 1,3,5
+\textbf{Seconds} are stored in register 0x0, \textbf{minutes} in register 0x2 and \textbf{hours} in register 0x4. Register 0x6 contains the day of the week. This can have the value from 1 through 7. 0x7 represents the days of the month. 0x8 contains the current month and register 0x9 stores the current year. Another very important piece of information, the \textit{Update in Progress-Flag} is held in the A-Register. It can be accessed by sending the value 0xA to the CMOS. \cfcite{cmos_rtc}
 
 % bcd to decimal
+These time values have an anomaly. So far, numbers have been represented as regular binary codes. Yet, the Real-Time-Clock stores numbers as \textit{BCD}s, binary coded decimals. Instead of adding up to one number, BCDs encode every digit individually à 4 bits. \cfcite{bcd}
+
+\begin{quote}
+  Binary uses only two digits (0 and 1) to represent numbers, while BCD uses four binary digits to represent each decimal digit (0 to 9). Binary is more space-efficient and easier to process, but it cannot represent decimal numbers precisely without additional processing. \cite{bcd}
+\end{quote}
+
+This means that the values first have to be converted to the binary format to display the numbers correctly.
+
+\begin{figure}[!htb]
+  \center
+  \input{figures/flowchart_time.tex}
+  \caption{A flowchart showing the functionality of this operating system}
+  \label{fig:time}
+\end{figure}
+
+With this being done, the operating system can now act as a digital clock. Also, with a correct algorithm in place, it can be used as a timer.
+
+\begin{figure}[!htb]
+  \includegraphics[width=0.9\textwidth]{figures/final.png}
+  \caption{The final product}
+  \label{final}
+\end{figure}

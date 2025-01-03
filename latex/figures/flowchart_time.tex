@@ -1,0 +1,23 @@
+\begin{circuitikz}
+    \tikzstyle{every node}=[font=\normalsize]
+    \draw  (6.5,11.75) rectangle  node {\LARGE OS boots} (10.5,10.25);
+    \draw  (6.5,9.75) rectangle  node {\normalsize Initialize text mode} (10.5,8.25);
+    \draw  (6.5,7.75) rectangle  node {\large Is time updating?} (10.5,6.25);
+    \draw  (6.5,5.75) rectangle  node {\LARGE Yes} (8,4.75);
+    \draw  (9,5.75) rectangle  node {\LARGE No} (10.5,4.75);
+    \draw [short] (6.5,5.25) -- (5.75,5.25);
+    \draw [short] (5.75,5.25) -- (5.75,7)node[pos=0.5, fill=white]{\footnotesize Check again};
+    \draw [->, >=Stealth] (5.75,7) -- (6.5,7);
+    \draw [->, >=Stealth] (8.5,10.25) -- (8.5,9.75);
+    \draw [->, >=Stealth] (8.5,8.25) -- (8.5,7.75);
+    \draw [->, >=Stealth] (7.25,6.25) -- (7.25,5.75);
+    \draw [->, >=Stealth] (9.75,6.25) -- (9.75,5.75);
+    \draw  (6.5,4.25) rectangle  node {\footnotesize Request time from CMOS} (10.5,2.75);
+    \draw  (6.5,2.25) rectangle  node {\small Read time from CMOS} (10.5,0.75);
+    \draw  (6.5,0.25) rectangle  node {\scriptsize Convert BCD value to binary} (10.5,-1.25);
+    \draw  (6.5,-1.75) rectangle  node {\scriptsize Print time as integer to screen} (10.5,-3.25);
+    \draw [->, >=Stealth] (9.75,4.75) -- (9.75,4.25);
+    \draw [->, >=Stealth] (8.5,2.75) -- (8.5,2.25);
+    \draw [->, >=Stealth] (8.5,0.75) -- (8.5,0.25);
+    \draw [->, >=Stealth] (8.5,-1.25) -- (8.5,-1.75);
+\end{circuitikz}
