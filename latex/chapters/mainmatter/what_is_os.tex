@@ -2,32 +2,44 @@ Before being able to design and create your own operating system, you first must
 
 \section{What is an Operating System?}
 
-Nowadays, almost everyone interacts with a computer (yes, smart phones count as portable computers) on a daily basis. Such a system relies on a combination of hardware and software, which can be visualized as four layers stacked on top of each other. At the bottom, you first find the bare hardware. \cfcite[1]{tanenbaum_modern_os}
+Nowadays, almost everyone interacts with a computer (yes, smart phones count as portable computers) on a daily basis. Such a system relies on a combination of hardware and software, which can be visualized as four layers like an onion. At the bottom, you first find the bare hardware. \cfcite[1]{tanenbaum_modern_os}
 
 \begin{quote}
     A modern computer consists of one or more processors, some main memory, disks, printers, a keyboard, a mouse, a display, network interfaces, and various other  input/output devices. All in all, a complex system. \cite[1]{tanenbaum_modern_os}
 \end{quote}
 
-Hardware tends to be very complex and hard to understand. For example, the document outlining the \textit{Serial ATA} disk standard from 2011 alone is almost 720 pages long! \cfcite{sata_std} \q{If every application programmer had to understand how all these things work in detail, no code would ever get written.} \cite[1]{tanenbaum_modern_os} This is where the operating system comes into play. Its main task is to implement and unify these standards and to provide a clean interface to the layers above it. Operating systems turn the obscure and inconsistent hardware into manageable and consistent interfaces that developers can use to build high-level software. \cfcite[4]{tanenbaum_modern_os}
+\textbf{Hardware -- the most basic component}
+
+It tends to be very complex and hard to understand. For example, the document outlining the \textit{Serial ATA} disk standard from 2011 alone is almost 720 pages long! \cfcite{sata_std} \q{If every application programmer had to understand how all these things work in detail, no code would ever get written.} \cite[1]{tanenbaum_modern_os} \bigskip
+
+\textbf{The operating system -- a clean interface}
+
+This is where the operating system comes into play. Its main task is to implement and unify these standards and to provide a clean interface to the layers above it. Operating systems turn the obscure and inconsistent hardware into manageable and consistent interfaces that developers can use to build high-level software. \cfcite[4]{tanenbaum_modern_os}
 
 A very important part of modern operating systems is its ability to multitask and to provide a platform. For example, a user wants to look something up on the internet while writing an essay. Without operating systems as we know them, this workflow could look like this: First, shutting down the word processor (and in turn the computer), switching to the internet browser program, looking up the desired information, repeating the last step and then continue writing. As one can probably imagine, working like this would be very tedious. Luckily, operating systems allow multitasking and spare the user from this process. \cfcite[6]{tanenbaum_modern_os}
 
 \begin{quote}
-    Resource management includes multiplexing (sharing) resources in two different ways: In time and in space. When a resource is time multiplexed, different programs or users take turns using it. First one of them gets to use the resource, then another, and so on. For example, with only one CPU and multiple programs that want to run on it, the operating system first allocates the CPU to one program, then, after it has run long enough, another program gets to use the CPU, then another, and then eventually the first one again. \cite[6]{tanenbaum_modern_os}
+    Resource management includes multiplexing (sharing) resources in two different ways: In time and in space. When a resource is time multiplexed, different programs or users take turns using it. First one of them gets to use the resource, then another, and so on. For example, with only one CPU\footnote{A $CPU$, the \textit{Central Processing Unit}, also known as the processor, is the brain of a computer.} and multiple programs that want to run on it, the operating system first allocates the CPU to one program, then, after it has run long enough, another program gets to use the CPU, then another, and then eventually the first one again. \cite[6]{tanenbaum_modern_os}
 \end{quote}
 
 \section{What is not an Operating System?}
 
-After these two layers, we now enter the realm of what the average end user normally interacts with: The user interface program. It provides an interface for the user, either graphical or text-based. An example for a text-based user interface, $TUI$ for short, is the one used in most versions of $MS-DOS$ (Microsoft Disk Operating System). There, the user is presented with a command prompt to use the system. Graphical systems allow the user to start applications in a more approachable and beginner-friendly manner. These interfaces allow the execution of software of the final layer. This final layer consists of applications such as browsers and file explorers. Since this is the most interactive layer, a lot of end users believe it to be the whole computer, which is untrue. In operating systems, similar to cars, a lot is hidden from the user. \cfcite[2-3]{tanenbaum_modern_os}
+\textbf{The user interface program -- the dashboard of a computer}
 
-While these sorts of software are very dependant on a specific operating system beneath them and vary from system to system, they are rarely considered part of the OS. In todays market, it is very hard to pin down where to draw the line separating the operating system and its applications. A simple way to distinguish between those two types of software would be to look at if the code is running in a privileged mode (the OS) or an unprivileged mode (system applications). However, some kernel models such as the $Microkernel$ as outlined in section \ref{microkernel} blur these boundaries. \cfcite[3-4]{tanenbaum_modern_os}
+After these two layers, we now enter the realm of what the average end user normally interacts with: The user interface program. It provides an interface for the user, either graphical or text-based. An example for a text-based user interface, $TUI$ for short, is the one used in most versions of $MS-DOS$ (Microsoft Disk Operating System). There, the user is presented with a command prompt to use the system. Graphical systems allow the user to start applications in a more approachable and beginner-friendly manner. These interfaces allow the execution of software of the final layer.\bigskip
 
-There is not an absolute answer to what an operating system can or cannot be. In fact, not even kernel models as shown in chapter \ref{the_kernel} $exactly$ define those details. Every project has to decide for itself how to structure its software. This is the reason to why when considering to develop an operating system, a great amount of time must go into a careful and in-depth design process to avoid rewriting great parts of the codebase.
+\textbf{Apps -- the reason computers are used}
+
+This final layer consists of applications such as browsers and file explorers. Since this is the most interactive layer, a lot of end users believe it to be the whole computer, which is untrue. In operating systems, similar to cars, a lot is hidden from the user. \cfcite[2-3]{tanenbaum_modern_os}
+
+While these sorts of software are very dependant on a specific operating system beneath them and vary from system to system, they are rarely considered part of the OS. In todays market, it is very hard to pin down where to draw the line separating the operating system and its applications. A simple way to distinguish between those two types of software would be to examine if the code is running in a privileged mode (the OS) or an unprivileged mode (system applications). However, some kernel models such as the $Microkernel$ as outlined in section \ref{microkernel} blur these boundaries. \cfcite[3-4]{tanenbaum_modern_os}
+
+There is no definite answer as to what an operating system can or cannot be. In fact, not even kernel models as shown in chapter \ref{the_kernel} $exactly$ define those details. Every project has to decide for itself how to structure its software. This is the reason to why -- when considering to develop an operating system -- a great amount of time must go into a careful and in-depth design process to avoid rewriting great parts of the codebase.
 
 \begin{figure}[!htb]
     \center
     \input{figures/techstack.tex}
-    \caption{A depiction of how hardware and software are stacked upon each other}
+    \caption{A depiction of how hardware and software depend on each other}
     \label{fig:techstack}
 \end{figure}
 
@@ -38,12 +50,12 @@ After learning about operating systems, among other questions, one might ask the
 % Skill, it's hard
 \textbf{Skill}
 
-One of the leading reasons to why the average developer does not use their homemade operating system is that programming on bare metal hardware without a software stack beneath is very hard. Being used to only be able to compute basic numeric values in a few minutes, old computers did not even require operating systems. Fast forward to today, and hardware has become quite a bit more sophisticated. While being way faster and more efficient in what they are doing, this also comes with having to understand complex concepts. \cfcite[6-19]{tanenbaum_modern_os} An example for this is the \textit{Interrupt Descriptor Table} (IDT) on Intel's x86 processor architecture. On modern software of this architecture, it is an essential part of every slightly usable operating system, because it catches and handles errors on runtime. Without an implementation of the IDT, faulty software running on the operating system would cause the whole system to crash, no matter the kernel model as shown in chapter \ref{the_kernel}. \cfcite[3186-3187]{intel_manual} \bigskip
+One of the leading reasons to why the average developer does not use their homemade operating system is that programming on bare metal hardware without a software stack beneath is very hard. Being used to only be able to compute basic numeric values in a few minutes, old computers did not even require operating systems. Fast forward to today, and hardware has become quite a bit more sophisticated. While being way faster and more efficient in what they are doing, this also comes with having to understand complex concepts. \cfcite[6-19]{tanenbaum_modern_os} An example for this is the \textit{Interrupt Descriptor Table} (IDT) on Intel's x86 processor architecture. On modern software of this architecture, it is an essential part of every slightly usable operating system, because it catches and handles errors while the system is running. Without an implementation of the IDT, faulty software running on the operating system would cause the whole system to crash, no matter the kernel model as shown in chapter \ref{the_kernel}. \cfcite[3186-3187]{intel_manual} \bigskip
 
 % Time, takes a long time
 \textbf{Time}
 
-Going in hand in hand with the previous point, the time required by such a project is also an important factor. Microsoft Windows (as outlined in chapter \ref{windows}), one of the most used operating systems of all time, has been building up on itself for more than four decades. Android (see chapter \ref{android}) is programmed on top of Linux, whose cornerstones have been set in the 1960s. Even getting close to having a modern and sufficiently advanced operating system generally takes a few years. On top of that, if the project is only maintained by one person, which in the most cases it is, the development takes longer.
+Going in hand in hand with the previous point, the time required by such a project is also an important factor. Microsoft Windows (as outlined in chapter \ref{windows}), one of the most used operating systems of all time, has been building up on itself for more than four decades. Android (see chapter \ref{android}) is programmed on top of Linux, whose cornerstones have been set in the 1960s. Even getting close to having a modern and sufficiently advanced operating system generally takes a few years. On top of that, if the project is only maintained by one person, the development takes longer.
 
 \begin{quote}
     The source code of the heart of an operating system like Linux or Windows is on the order of five million lines of code or more. To conceive of what this means, think of printing out five million lines in book form, with 50 lines per page and 1000 pages per volume [...]. It would take 100 volumes to list an operating system of this size - essentially an entire bookcase. Can you imagine getting a job maintaining an operating system and on the first day having your boss bring you to a bookcase with the code and say 'Go learn that.' And this is only for the part that runs in the kernel. When essential shared libraries are included, Windows is well over 70 million lines of code or 10 to 20 bookcases. \cite[3]{tanenbaum_modern_os}
@@ -54,9 +66,9 @@ Going in hand in hand with the previous point, the time required by such a proje
 % Compatibility
 \textbf{Compatibility}
 
-Every non-mainstream operating system project nowadays that tries to appeal to a greater audience than just its developers struggles with one major thing: compatibility. Let us take Microsoft Word as an example. It is one of the most frequently used word processors of all time, even though its full version is only available on operating systems by Apple and Microsoft (see OS X, iOS and Windows in chapter \ref{major_os}) Without additional tools for compatibility such as Wine \cfcite{wine}, you are not able to run this program under any other operating system, Linux (see \ref{linux}) for example. An exception to this rule is ReactOS, which directly tries to replicate exactly how Windows functions to achieve complete compatibility. More about this OS is found in chapter \ref{reactos}. \bigskip
+Every non-mainstream operating system project nowadays that tries to appeal to a greater audience than just its developers struggles with one major thing: compatibility. Let us take Microsoft Word as an example. It is one of the most frequently used word processors of all time, even though its full version is only available on operating systems by Apple and Microsoft (see OS X, iOS and Windows in chapter \ref{major_os}) Without additional tools for compatibility such as Wine, \cfcite{wine} you are not able to run this program under any other operating system, Linux (see \ref{linux}) for example. An exception to this rule is ReactOS, which directly tries to replicate exactly how Windows functions to achieve complete compatibility. More about this OS is found in chapter \ref{reactos}. \bigskip
 
 % Lack of ecosystem
 \textbf{Ecosystem}
 
-Related to the previous point and playing into every point, every advanced operating system, including pretty much all listed in chapter \ref{ch:examples_os}, incorporates a suite of programs known as the software ecosystem. If an operating system is advanced enough, it can rely on ported software alone. However, to get to this point, it must rely on a custom ecosystem written for the specific OS.
+An advanced operating system includes a collection of programs called its software ecosystem. While mature operating systems can often rely on ported software from other systems, they initially depend on a custom ecosystem specifically developed for their unique requirements. This initial ecosystem serves as a foundation, enabling the operating system to support essential functionality.
