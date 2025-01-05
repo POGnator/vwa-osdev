@@ -43,7 +43,14 @@ In a monolithic Operating System, programs use so-called \textit{system calls} t
 
 A microkernel aims to create a minimal program in kernel mode and to operate in \textit{user mode} as long as possible. Its main arguments are reliability and security. \cfcite[65-68]{tanenbaum_modern_os}
 
-In an operating system following this design, all of its functionality is split into small modules run in \textit{user mode}. At its core sits the kernel which is reduced to manage processes and to allow interactions between a module and a piece of hardware. This makes the whole system resistant to crashes induced by kernel bugs. \cfcite[65-68]{tanenbaum_modern_os}
+In an operating system following this design, all of its functionality is split into small modules run in \textit{user mode}. At its core sits the kernel which is reduced to manage processes and to allow interactions between a module and a piece of hardware. This makes the whole system resistant to crashes induced by kernel bugs. \cfcite[65-68]{tanenbaum_modern_os} This is shown in figure \ref{fig:microkernel}
+
+\begin{figure}[!htb]
+    \center
+    \input{figures/microkernel.tex}
+    \caption{A visual depiction of how a Microkernel works.}
+    \label{fig:microkernel}
+\end{figure}
 
 Let us compare an audio driver on a monolithic system and a microkernel. Assuming the driver bugs out and tries to write invalid files to a disk instead of playing music, what would happen? On the microkernel, the kernel would recognize a not permitted write request, which it would deny. In the end, the audio driver would simply crash like any other user program. On a monolithic system, if the sound driver is provided by the kernel (which is the case a lot of the time) and it would try to do the same as seen before, the kernel and in turn the whole system could crash. \cfcite[65-68]{tanenbaum_modern_os}
 

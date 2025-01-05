@@ -45,10 +45,12 @@ int getTime(enum time reg) {
 void kmain(void) {
 	terminal_initialize();
 	puts("Initialized Terminal");
+	puts("Hello, World!\n");
+	printf("Today is the %i.%i.%i%i (day/month/year)\n", getTime(dayOfMonth), getTime(month), getTime(century), getTime(year));
 	// initGDT();
 	// puts("Initialized GDT");
 	// printf("Zero: 0x%x\n", 0);
 	// initIDT();
-	printf("\n%i.%i.%i%i %i:%i:%i\n", getTime(dayOfMonth), getTime(month), getTime(century), getTime(year), getTime(hour), getTime(minute), getTime(second));
-	while(1);
+	printf("And the current time is %i:%i:%i\n", getTime(hour), getTime(minute), getTime(second));
+	puts("\nSome example text:\nLorem ipsum dolor sit amet, consetetur sadipscing elitr, sed diam nonumy eirmod tempor invidunt ut labore et dolore magna aliquyam erat, sed diam voluptua. At vero eos et accusam et justo duo dolores et ea rebum. Stet clita kasd gubergren, no sea takimata sanctus est Lorem ipsum dolor sit amet. Lorem ipsum dolor sit amet, consetetur sadipscing elitr, sed diam nonumy eirmod tempor invidunt.");
 }

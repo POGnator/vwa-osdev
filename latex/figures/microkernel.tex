@@ -1,12 +1,13 @@
 \begin{circuitikz}
-    \tikzstyle{every node}=[font=\LARGE]
-    \draw  (6.25,8.75) rectangle  node {\LARGE Minimal Kernel} (11.25,7.5);
-    \draw  (3.75,11) rectangle (13.75,5.25);
-    \draw [ dashed] (9.5,10) ellipse (1.25cm and 0.5cm) node {\LARGE Drivers} ;
-    \draw [->, >=Stealth] (9,8.75) -- (9,9.5);
-    \draw [->, >=Stealth] (10,9.5) -- (10,8.75);
-    \draw [ dashed] (5.75,10) ellipse (1.75cm and 0.5cm) node {\LARGE Application} ;
-    \draw [->, >=Stealth] (7.5,10.25) -- (8.5,10.25);
-    \draw [->, >=Stealth] (8.25,9.75) -- (7.5,9.75);
-    \node [font=\LARGE] at (9,6.5) {User mode};
+    \tikzstyle{every node}=[font=\large]
+    \draw  (6.25,5.5) rectangle  node {\LARGE Kernel} (11,7);
+    \draw  (6.25,7) rectangle  node {\LARGE Device Drivers} (11,8.5);
+    \draw  (6.25,8.5) rectangle  node {\LARGE OS servers} (11,10);
+    \draw  (6.25,10) rectangle  node {\LARGE Apps} (11,11.5);
+    \node [font=\LARGE, rotate around={90:(0,0)}] at (5.5,9.25) {User mode};
+    
+    \draw [->, >=Stealth] (5.75,9.25) -- (6.25,9.25);
+    \draw [->, >=Stealth] (5.75,9.25) -- (6.25,7.75);
+    \draw [->, >=Stealth] (5.75,9.25) -- (6.25,10.75);
+    \node [font=\normalsize] at (5,6.25) {Kernel mode};
 \end{circuitikz}

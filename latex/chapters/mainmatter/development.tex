@@ -67,7 +67,7 @@ After having done this, the operating system is now on its own, without further 
 
 First, constant (unchanged) data baked into the operating system needs to be copied from storage to memory to be able to access it later. This data includes among other things text to be printed onto the screen. The other requirements that C sets is the existence of a so called \textit{stack} -- a kind of \q{to-do list} that can be filled and emptied by the computer. With those two features set up, the operating system can be programmed to jump to C code. \cfcite[kernel/arch/i386/linker.ld]{meaty_skeleton} \cfcite[kernel/arch/i386/boot.S]{meaty_skeleton} \bigskip
 
-\textbf{}
+\textbf{Showing text on the screen}
 
 Up to this point, the user cannot see the work that has been done so far. This is because the OS has not sent any instructions to let text show up on the screen. This is the first crucial challenge to overcome. For this, the VGA text mode is used. Since during the boot process this mode was requested, it is ready to use. The computer is able to draw in a resolution of $80*25$ \textbf{characters} (not pixels) which are stored in memory at the predefined address number $0xB8000$. This is called the text buffer. Every character also has some attributes to itself. These attributes define the fore and back color, and if the text is blinking or not. This makes the size of the character twice as big compared to a normal character. Knowing this, the operating system needs to have routines to encode both text and color to be used for VGA. As soon as data is added to the text buffer, it will be shown on the screen. \cfcite{VGA_text} \bigskip
 
@@ -88,20 +88,24 @@ Right now, the operating system can display text that has been defined in the co
   \label{error}
 \end{figure}
 
-To fix this, the functionality of $libc$ (see \ref{libc}), specifically of formatted printing, must be recreated.
+To fix this, the functionality of $libc$ (see \ref{libc}), specifically of formatted printing, must be recreated.\bigskip
 
-In computing, everything is a number. It is the job of the machine to visualize this data (text for example) to be understandable. This is where encoding standards like \textit{ASCII}, the \textit{American Standard Code for Information Interchange}, are used. In ASCII, every number from 0 to 127 represents a character. This means that if the letter \q{D} should be stored at memory location $0x50$, for example, this location in memory would have to be filled with the number 68. When the computer is showing the character at location $0x50$ to the screen, it reads the number stored at this position and knows which letter to put onto the screen. \cfcite{ascii}\bigskip
+\textbf{Understanding ASCII letters}
 
-Why is this important? The operating system that has been made so far can only print predefined text but no real numbers. The work that has to be done now is to make a function that can be fed a number and print it on the screen.
-
-Numbers, digits to be specific, therefore also have a number associated with them. The number that represents the character \q{0} is 48 (Take note of this number). The remaining digits follow. Knowing this, a neat algorithm can be engineered. The function first takes the number, for example 419 and extracts its digits using division and the modulo operation. The conversion to a regular piece of text at this point is almost done. Now, in a loop, the program just needs to add 48 to each of the digits and concatenate them and the conversion is done. \cfcite{ascii}
+In computing, everything is a number. It is the job of the machine to visualize this data (text for example) to be understandable. This is where encoding standards like \textit{ASCII}, the \textit{American Standard Code for Information Interchange}, are used. In ASCII, every number from 0 to 127 represents a character. This means that if the letter \q{D} should be stored at memory location $0x50$, for example, this location in memory would have to be filled with the number 68. When the computer is showing the character at location $0x50$ to the screen, it reads the number stored at this position and knows which letter to put onto the screen. This is visualized in figure \ref{fig:ascii}. \cfcite{ascii}
 
 \begin{figure}[!htb]
   \center
   \input{figures/ascii.tex}
-  \caption{The principle of how \textit{ASCII} works}
+  \caption{The principle of how \textit{ASCII} codes work}
   \label{fig:ascii}
 \end{figure}
+
+\textbf{Representing numbers in ASCII}
+
+Why is this important? The operating system that has been made so far can only print predefined text but no real numbers. The work that has to be done now is to make a function that can be fed a number and print it on the screen.
+
+Numbers, digits to be specific, therefore also have a number associated with them. The number that represents the character \q{0} is 48 (Take note of this number). The remaining digits follow. Knowing this, a neat algorithm can be engineered. The program first takes the number, for example 419 and extracts its digits into separate locations in memory. The conversion to a regular piece of text at this point is almost done. Now, in a loop, the program just needs to add 48, the value of the ASCII representation of \q{0}, to each of the digits. This results in an ASCII code of the specific digit (for example, the ASCII code for the number 4 is $48 + 4 = 52$). Finally, the program concatenates the ASCII codes and the conversion from a number to text is done. \cfcite{ascii}
 
 With that being done, a crucial step towards diagnosing issues during further development has been taken.
 
@@ -109,7 +113,15 @@ With that being done, a crucial step towards diagnosing issues during further de
 
 Up to this point, the operating system has only been able to display information that has been baked into it, making its output the same every time the program is run. To change this, the OS can access specialized hardware to e.g. read something from a USB-Stick or to tell the time. This section will cover the latter. \bigskip
 
-A special chip on the motherboard called the \textit{Complementary Metal-Oxide-Semiconductor}, \textit{CMOS} for short stores amongst other things all information about time and date. \textit{RTC}, the Real-Time Clock is the most interesting part of the chip. The instructions \textit{outb} and \textit{inb} are used to interact with this component. \textit{outb} sends some data to a device. To choose between different hardware components, the port number is used. The \textit{CMOS} always uses port $0x70$ to receive data. \textit{inb} returns data to the processor. To receive data from the CMOS, port $0x71$ must be used. To access the chip's registers (small parts of memory holding the accessible information), code can look similar to the following. The text in green describes the code. \cfcite{cmos_rtc}
+\textbf{CMOS and RTC -- the gatekeepers of time (in computing)}
+
+A special chip on the motherboard called the \sloppy{\textit{Complementary Metal-Oxide-Semiconductor}}, \textit{CMOS} for short stores amongst other things all information about time and date. \textit{RTC}, the \textit{Real-Time Clock} is the most interesting part of the chip, since it holds all time values.\bigskip
+
+\textbf{Talking to the hardware}
+
+To interact with different pieces of hardware, the computer uses so-called \textit{ports} to request and receive data. Every part of the computer has one or multiple port numbers to be accessed by other components. The \textit{CMOS} always uses port $0x70$ to receive data. To receive data from the CMOS, port $0x71$ must be used. The instructions \textit{outb} and \textit{inb} are used to interact with this component. \textit{outb} sends some data to a device and \textit{inb} returns data to the processor.
+
+To access the chip's registers (small parts of memory holding the accessible information), code can look similar to the following. The text in green describes the code. \cfcite{cmos_rtc}
 
 \lstset{language=C}
 \begin{lstlisting}  
@@ -119,24 +131,37 @@ int answer = inb(0x71); // After requesting data, the response is then read out 
 
 The ability to communicate with the CMOS has now been established. Now, how can a program be written to tell the time? \bigskip
 
-% Update flag
-The CMOS is a very slow chip compared to the system's main processor. When reading out a register, it might happen that it updates itself while accessing its value. This can lead to false values being saved. To prevent this, the CMOS uses the 7th bit of register 0xA to tell the user if values are being updated. If the value of this bit is 1, an update is in progress and the program should not access the value to avoid a wrong output. \cfcite{cmos_rtc}
+\textbf{Reading correct values from the CMOS}
+
+The CMOS is a very slow chip compared to the system's main processor. When reading out a register, it might happen that it updates itself while accessing its value. This can lead to false values being saved. To prevent this, the CMOS uses a part of register 0xA to tell the user if values are being updated. If the value of this is 1, an update is in progress and the program should not access the value to avoid a wrong output. \cfcite{cmos_rtc}
 
 This means the program to tell the time first waits until this so-called \textit{Update in Progress-Flag} is 0, and then reads the value from an arbitrary CMOS register. \cfcite{cmos_rtc}\bigskip
 
 % which register for which time
-It is now known how to and when to talk to the CMOS. However, a big problem still remains. Which register holds which value?
+It is now known how to and when to talk to the CMOS. However, a big problem still remains. Which register holds which value? This can be read from the table in figure \ref{cmos_table}.\bigskip
 
-\textbf{Seconds} are stored in register 0x0, \textbf{minutes} in register 0x2 and \textbf{hours} in register 0x4. Register 0x6 contains the day of the week. This can have the value from 1 through 7. 0x7 represents the days of the month. 0x8 contains the current month and register 0x9 stores the current year. Another very important piece of information, the \textit{Update in Progress-Flag} is held in the A-Register. It can be accessed by sending the value 0xA to the CMOS. \cfcite{cmos_rtc}
+\begin{figure}[!htb]
+  \includegraphics[width=0.9\textwidth]{figures/cmos_registers.png}
+  \caption{An overview of the CMOS registers. 0x01, 0x03 and 0x05 should be ignored \cite[4]{cmos_rtc}}
+  \label{cmos_table}
+\end{figure}
 
-% bcd to decimal
-These time values have an anomaly. So far, numbers have been represented as regular binary codes. Yet, the Real-Time-Clock stores numbers as \textit{BCD}s, binary coded decimals. Instead of adding up to one number, BCDs encode every digit individually à 4 bits. \cfcite{bcd}
+\textbf{Binary Coded Decimals versus Binary codes}
+
+These time values have an anomaly. So far, numbers have been represented as regular binary codes. Yet, the Real-Time-Clock stores numbers as \textit{BCD}s, binary coded decimals. Instead of adding up to one number, BCDs encode every digit individually à 4 bits. This is illustrated in figure \ref{fig:bcd}. In BCD, every digit is represented individually, while binary, every part of the number is added up. \cfcite{bcd}
 
 \begin{quote}
   Binary uses only two digits (0 and 1) to represent numbers, while BCD uses four binary digits to represent each decimal digit (0 to 9). Binary is more space-efficient and easier to process, but it cannot represent decimal numbers precisely without additional processing. \cite{bcd}
 \end{quote}
 
 This means that the values first have to be converted to the binary format to display the numbers correctly.
+
+\begin{figure}[!htb]
+  \center
+  \input{figures/bcdvsbin.tex}
+  \caption{The difference between BCD and binary codes.}
+  \label{fig:bcd}
+\end{figure}
 
 \begin{figure}[!htb]
   \center
@@ -149,6 +174,6 @@ With this being done, the operating system can now act as a digital clock. Also,
 
 \begin{figure}[!htb]
   \includegraphics[width=0.9\textwidth]{figures/final.png}
-  \caption{The final product. The system is running}
+  \caption{The final product. The system is running and displaying the time, date, diagnostic information and some example text}
   \label{final}
 \end{figure}
