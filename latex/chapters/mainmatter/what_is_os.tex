@@ -14,7 +14,9 @@ It tends to be very complex and hard to understand. For example, the document ou
 
 \textbf{The operating system -- a clean interface}
 
-This is where the operating system comes into play. Its main task is to implement and unify these standards and to provide a clean interface to the layers above it. Operating systems turn the obscure and inconsistent hardware into manageable and consistent interfaces that developers can use to build high-level software. \cfcite[4]{tanenbaum_modern_os}
+This is where the operating system comes into play. Its main task is to implement and unify these standards and to provide a clean interface to the layers above it, visualized in figure \ref{fig:techstack}. Operating systems turn the obscure and inconsistent hardware into manageable and consistent interfaces that developers can use to build high-level software. \cfcite[4]{tanenbaum_modern_os} \bigskip
+
+Additionally, the need for an operating system lies in its role as a resource manager. Usually, multiple programs are run on an operating system simultaneously. This creates a distributional conflict, since many programs may want to access the same resource, device or component at the same time. The operating system distributes these resources as needed. \cfcite[5-6]{tanenbaum_modern_os}\bigskip
 
 A very important part of modern operating systems is its ability to multitask and to provide a platform. For example, a user wants to look something up on the internet while writing an essay. Without operating systems as we know them, this workflow could look like this: First, shutting down the word processor (and in turn the computer), switching to the internet browser program, looking up the desired information, repeating the last step and then continue writing. As one can probably imagine, working like this would be very tedious. Luckily, operating systems allow multitasking and spare the user from this process. \cfcite[6]{tanenbaum_modern_os}
 
