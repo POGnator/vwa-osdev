@@ -9,7 +9,7 @@ Before designing and developing your own Operating System, you should first look
 \section{Major Operating Systems}
 \label{major_os}
 
-On today's market there are a great number major players to choose from. This being said, however, there are many end-users which are not even aware which one they are currently using. \bigskip
+On today's market there are a great number major players to choose from. This being said, however, there are many end-users which are not even aware which one they are currently using. The operating system market share is also illustrated in figure \ref{fig:marketshare}. \bigskip
 
 \textbf{Android -- the unexpected number one}
 \label{android}
@@ -31,11 +31,14 @@ Android is by far the most used operating system, occupying almost 45\% \cfcite{
     \centering
     \includegraphics[width=0.35\textwidth]{figures/windows11.png}
     \caption{The logo of the Windows 11 operating system. \cite{logo_win11}}
+    \label{fig:marketshare}
 \end{wrapfigure}
 
 Windows is an operating system that needs little to no introduction since it is the second most used OS on the market. Although being distant second in general, \cfcite{OS_market_share} on desktop computers, it is the dominant market leader with almost 3 out of 4 desktop computers using a version of Windows. \cfcite{desktop_market_share}
 
 Up until 1993, Windows utilized a version of MS-DOS at its core. However, Microsoft realized that this infrastructure did not meet their expectations for maintainability and capability. Therefore, the operating system was redesigned to be more capable, to have a proper structure and to be very portable between multiple architectures. This system is called NT for New Technology. The architecture of NT differs greatly from UNIX-like operating systems as it was made at a time where 32-bit devices were common, in contrary to 16-bit systems that were used in the 60s and 70s, when the first UNIX operating systems were structured. \cfcite[859-860]{tanenbaum_modern_os}\bigskip
+
+In recent years, it has been made possible to access the functionality of Linux (see \ref{linux}), an operating system mainly used for programming and hosting servers, on recent derivates of the NT kernel. It also allows the two environments (Linux and Windows) to interoperate, for example copying files from one operating system to the other. This feature can be very useful for developers that want to have a compromise between the comfort of Windows and the flexibility of Linux. \cfcite{wsl}\bigskip
 
 \textbf{macOS and iOS -- the other side of the coin}
 
@@ -53,9 +56,15 @@ macOS (formerly known as OS X) and iOS are operating systems developed mostly in
 
 The operating system is based on the UNIX-like architecture and is therefore structured similarly to Linux (see chapter \ref{linux}).
 
+\begin{figure}[!htb]
+    \center
+    \includegraphics[width=\textwidth]{figures/marketshare.png}
+    \caption{The OS market share worldwide. As one can see, Android is in a comfortable lead \cite{OS_market_share}}
+\end{figure}
+
 \section{Alternative Operating Systems}
 
-\textbf{Linux -- the choice of tech enthusiasts}
+\textbf{Linux -- the choice of servers and programmers}
 \label{linux}
 
 \begin{wrapfigure}{r}{0.5\textwidth}
