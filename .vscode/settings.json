@@ -9,6 +9,7 @@
         "vga.h": "c"
     },
     "cSpell.words": [
+        "Bochs",
         "bootloader",
         "bootloaders",
         "CMOS",

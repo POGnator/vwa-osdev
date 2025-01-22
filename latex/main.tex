@@ -231,15 +231,16 @@
 \pagenumbering{arabic}
 %\pagestyle{myheadings}
 
-%
-% Chapters
-%
-
 % Introduction
-\chapter{Introduction}
+\chapter*{Introduction}
+\addcontentsline{toc}{chapter}{Introduction}
 \label{ch:introduction}
 \acresetall 
 \input{chapters/mainmatter/introduction}
+
+%
+% Chapters
+%
 
 % Defining what an Operating System is
 \chapter{Defining what an Operating System is}
