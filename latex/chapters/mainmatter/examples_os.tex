@@ -17,7 +17,7 @@ On today's market there are a great number major players to choose from. This be
 \begin{wrapfigure}{r}{0.5\textwidth}
     \centering
     \includegraphics[width=0.35\textwidth]{figures/android.png}
-    \caption{The logo of the Android operating system. \cite{logo_android}}
+    \caption{The logo of the Android operating system. \parencite{logo_android}}
 \end{wrapfigure}
 
 Android is an operating system based on Linux (see \ref{linux}). Therefore, it shares numerous similarities with distributions of said kernel. It is mainly developed by Google, however, there are countless other contributors since the core operating system is open source. One of the reasons to why Android is not a proprietary and closed-source effort is Linux's licensing, the GNU General Public License. \cfcite[802-804]{tanenbaum_modern_os}
@@ -30,7 +30,7 @@ Android is by far the most used operating system, occupying almost 45\% \cfcite{
 \begin{wrapfigure}{r}{0.5\textwidth}
     \centering
     \includegraphics[width=0.35\textwidth]{figures/windows11.png}
-    \caption{The logo of the Windows 11 operating system. \cite{logo_win11}}
+    \caption{The logo of the Windows 11 operating system. \parencite{logo_win11}}
     \label{fig:marketshare}
 \end{wrapfigure}
 
@@ -45,13 +45,14 @@ In recent years, it has been made possible to access the functionality of Linux 
 \begin{wrapfigure}{r}{0.5\textwidth}
     \centering
     \includegraphics[width=0.2\textwidth]{figures/macos.png}
-    \caption{The current macOS logo \cite{logo_macos}}
+    \caption{The current macOS logo \parencite{logo_macos}}
 \end{wrapfigure}
 
 macOS (formerly known as OS X) and iOS are operating systems developed mostly in-house by Apple. The OS is the product of decade-long research efforts and failed attempts. iOS is an adaptation of macOS specifically optimized for mobile phones. Similarly to Windows \ref{windows}, macOS and iOS are mostly proprietary software with some modules being open source. \cfcite[1-41]{singh2006mac}
 
 \begin{quote}
-[...] Mac OS X is a mix of several technologies that differ not only in what they do but also in where they came from, which philosophies they represent, and how they are implemented. Nevertheless, Mac OS X presents a cohesive and consistent picture to the end user. The fact that Apple computers have a well-defined, limited hardware base is conducive to Apple's success in maintaining a mostly positive user experience despite the underlying software eclecticism seen in Mac OS X.\cite[43]{singh2006mac}
+\itshape
+[...] Mac OS X is a mix of several technologies that differ not only in what they do but also in where they came from, which philosophies they represent, and how they are implemented. Nevertheless, Mac OS X presents a cohesive and consistent picture to the end user. The fact that Apple computers have a well-defined, limited hardware base is conducive to Apple's success in maintaining a mostly positive user experience despite the underlying software eclecticism seen in Mac OS X.\parencite[43]{singh2006mac}
 \end{quote}
 
 The operating system is based on the UNIX-like architecture and is therefore structured similarly to Linux (see chapter \ref{linux}).
@@ -59,7 +60,7 @@ The operating system is based on the UNIX-like architecture and is therefore str
 \begin{figure}[!htb]
     \center
     \includegraphics[width=\textwidth]{figures/marketshare.png}
-    \caption{The OS market share worldwide. As one can see, Android is in a comfortable lead \cite{OS_market_share}}
+    \caption{The OS market share worldwide. As one can see, Android is in a comfortable lead \parencite{OS_market_share}}
 \end{figure}
 
 \section{Alternative Operating Systems}
@@ -70,7 +71,7 @@ The operating system is based on the UNIX-like architecture and is therefore str
 \begin{wrapfigure}{r}{0.5\textwidth}
     \centering
     \includegraphics[width=0.35\textwidth]{figures/tux.png}
-    \caption{Tux, Linux's mascot \cite{logo_linux}}
+    \caption{Tux, Linux's mascot \parencite{logo_linux}}
 \end{wrapfigure}
 
 This is a very popular variant of the \mbox{UNIX} (Uniplexed Information Computing System) operating system. It is mostly written in C. Although there are multiple versions of UNIX, including FreeBSD and Minix, Linux is the most known and used of them. About 1.5\% of systems currently run on Linux with a rising popularity especially on desktop computers \cfcite{OS_market_share} \cfcite[713-714]{tanenbaum_modern_os}.
@@ -83,7 +84,7 @@ While Linux has become more and more user friendly over the years, it is still a
     \center
     \includegraphics[width=0.7\textwidth]{figures/ui_archlinux.png}
     \includegraphics[width=0.7\textwidth]{figures/ui_win11.png}
-    \caption{The installation interface of Arch Linux as opposed to Windows 11. \cite{archiso}\cite{win11_install}}
+    \caption{The installation interface of Arch Linux as opposed to Windows 11. \parencite{archiso}\parencite{win11_install}}
     \label{fig:arch_vs_windows}
 \end{figure}
 \bigskip
@@ -91,7 +92,8 @@ While Linux has become more and more user friendly over the years, it is still a
 \textbf{FreeBSD -- the staple of open source}
 
 \begin{quote}
-    FreeBSD is an Open Source, standards-compliant Unix-like operating system for x86 (both 32 and 64 bit), ARM, AArch64, RISC-V, POWER, and PowerPC computers. It provides all the features that are nowadays taken for granted, such as preemptive multitasking, memory protection, virtual memory, multi-user facilities, SMP support, all the Open Source development tools for different languages and frameworks, and desktop features centered around X Window System, KDE, or GNOME. \cite[19]{freebsd_handbook}
+    \itshape
+    FreeBSD is an Open Source, standards-compliant Unix-like operating system for x86 (both 32 and 64 bit), ARM, AArch64, RISC-V, POWER, and PowerPC computers. It provides all the features that are nowadays taken for granted, such as preemptive multitasking, memory protection, virtual memory, multi-user facilities, SMP support, all the Open Source development tools for different languages and frameworks, and desktop features centered around X Window System, KDE, or GNOME. \parencite[19]{freebsd_handbook}
 \end{quote} 
 
 There are many similarities between FreeBSD and Linux. Both follow the monolithic kernel model, as explained in chapter \ref{monolithic}. That being said, FreeBSD tries to closely follow the UNIX philosophy by constructing its kernel to be more modular instead of relying on hardcoded behavior. \cfcite[20]{freebsd_handbook} Furthermore, instead of just being a kernel, FreeBSD is a complete operating system with its own ecosystem.
@@ -113,7 +115,8 @@ This section mostly covers recent and experimental operating systems. All of the
 
 ReactOS is an operating system that is designed to be compatible with Windows (see chapter \ref{windows}). While ReactOS can run MS-DOS era executables, its main goal is to be compatible with early 2000s versions of Windows NT. \cfcite{reactos} The project
 \begin{quote}
-    [...] is the only complete implementation of an NT kernel outside of the Microsoft campus, and unless you work on the Windows kernel team, it's the only way to get involved with the development of an NT kernel and further your knowledge on this remarkable piece of engineering. \cite{reactos}
+    \itshape
+    [...] is the only complete implementation of an NT kernel outside of the Microsoft campus, and unless you work on the Windows kernel team, it's the only way to get involved with the development of an NT kernel and further your knowledge on this remarkable piece of engineering. \parencite{reactos}
 \end{quote}
 
 ReactOS follows the structure of Microsoft's NT kernel. The goal of ReactOS is to completely reimplement this kernel including an operating system with an open source license. ReactOS is, like Linux, licensed under the \textit{GNU General Public License}. \cfcite{reactos}
@@ -121,4 +124,6 @@ ReactOS follows the structure of Microsoft's NT kernel. The goal of ReactOS is t
 \bigskip
 \textbf{skiftOS}
 
-SkiftOS is a relatively young operating system. Its ecosystem is centered around modernity, simplicity and modularity. Therefore it also does not surprise that the operating system works on top of a microkernel (see chapter \ref{microkernel}). The operating system is divided into multiple modules. These include a kernel, desktop environment, UI framework and an own build system. Components of this operating system \q{[...] are designed to be as self-contained as possible, encouraging customization and experimentation.} \cite{skiftos} \cfcite{skiftos} 
+SkiftOS is a relatively young operating system. Its ecosystem is centered around modernity, simplicity and modularity. Therefore it also does not surprise that the operating system works on top of a microkernel (see chapter \ref{microkernel}). The operating system is divided into multiple modules. These include a kernel, desktop environment, UI framework and an own build system. Components of this operating system \textit{[...] are designed to be as self-contained as possible, encouraging customization and experimentation.} \parencite{skiftos} \cfcite{skiftos}\bigskip
+
+Having now covered examples of existing operating systems, it is now time to look into what lets an operating system have an identity: its design.

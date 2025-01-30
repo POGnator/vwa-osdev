@@ -41,7 +41,8 @@ With Assembly, you have full control of what the computer is supposed to do, sin
 It has quite a few factors speaking for itself: As it has been figured out before, it is extremely efficient, has a readable code structure and direct access to memory. Its minimal but extendable design fits our use case well. \bigskip
 
 \begin{quote}
-    C is a general-purpose programming language that has proven useful for a wide variety of applications. It is the primary language of the UNIX * system, and is also available in several other environments.\cite{unixtss_the_c_lang}
+    \itshape
+    C is a general-purpose programming language that has proven useful for a wide variety of applications. It is the primary language of the UNIX * system, and is also available in several other environments. \parencite{unixtss_the_c_lang}
 \end{quote}
 
 Being the successor of C, \textbf{C++} adds a lot more complexity by being a partly object-oriented language. One thing that should be noted is that the output of the compiler, which turns source code into machine code, is not as clear as in C. Besides that, with certain precautions, C and C++ can be used in a project simultaneously.
@@ -59,7 +60,7 @@ A \textit{compiler} in its simplest form takes source code and translates (compi
 \begin{figure}
     \centering
     \includegraphics[width=0.6\textwidth]{figures/ast.png}
-    \caption{An example of an \textit{AST}.\cite{ast}
+    \caption{An example of an \textit{AST}. \parencite{ast}
     \newline This \textit{abstract syntax tree} depicts the logic of a program which tries to find the greatest common divisor of variable $a$ and $b$.}
     \label{fig:ast}
 \end{figure}
@@ -87,4 +88,6 @@ For this project, GNU will be used due to it being time-tested and extensively d
 
 A UNIX-like environment is recommended to be used as the host system. A host system is the computer you use to develop and build your own Operating System. It is possible to develop on your own OS if it is advanced enough. This process is called self-hosting and can be achieved after a lot of work.
 
-Since testing on real hardware often is not feasible, a software called \textit{emulator} is in use. It simulates how a regular computer would act. This makes it easy to test and debug in almost no time. Programs such as qemu \cite{qemu} and the Bochs emulator \cite{bochs} are popular options used in the both hobbyist and professional operating system development scene. For this project, \textbf{qemu} will be used.
+Since testing on real hardware often is not feasible, a software called \textit{emulator} is in use. It simulates how a regular computer would act. This makes it easy to test and debug in almost no time. Programs such as qemu \parencite{qemu} and the Bochs emulator \parencite{bochs} are popular options used in the both hobbyist and professional operating system development scene. For this project, \textbf{qemu} will be used.\bigskip
+
+Having set up everything essential to operating system development, it is now time to start programming.

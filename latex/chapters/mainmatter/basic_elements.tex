@@ -9,14 +9,14 @@ Operating Systems consist of several components. This chapter aims to explain th
 \section{Bootloader}
 \label{bootloader}
 
-When starting a computer, the first program executed is the \textit{Basic Input Output System} or \textit{BIOS} for short. After initializing and configuring hardware, it starts the first program on a hard drive: the bootloader. Its job is to start an Operating System. However, this piece of software is very limited in size, one sector of a hard drive or 512 bytes to be exact. This is why almost all bootloaders transfer execution to a secondary bootloader. It typically resides in the first segment of a hard drive. This loader lists all available Operating Systems and lets the user choose which one to start.\cite[34-35]{tanenbaum_modern_os}
+When starting a computer, the first program executed is the \textit{Basic Input Output System} or \textit{BIOS} for short. After initializing and configuring hardware, it starts the first program on a hard drive: the bootloader. Its job is to start an Operating System. However, this piece of software is very limited in size, one sector of a hard drive or 512 bytes to be exact. This is why almost all bootloaders transfer execution to a secondary bootloader. It typically resides in the first segment of a hard drive. This loader lists all available Operating Systems and lets the user choose which one to start. \cfcite[34-35]{tanenbaum_modern_os}
 
 In the 21st century, there have been efforts to move away from the typical BIOS/Bootloader principle to a more unified model. The \textit{Extensible Firmware Interface} (EFI) is a standard for modern computer hardware. Instead of having to start from scratch, EFI gives access to driver code, for example for file systems and memory paging. This works because of the \textit{EFI System Table}. A pointer to said System Table is passed to the loaded EFI executable that it can access EFI Boot Services, EFI Runtime Services, Protocol services and much more. This feature-rich environment makes developing an OS much easier, especially when just starting out.\cfcite{efiarchitecture} However, there is a big downside to it: EFI executables are dependent on the device's firmware. Since firmware can and will only rarely be updated, support for older hardware falls flat rather quickly.
 
 \section{The Kernel}
 \label{the_kernel}
 
-On the most basic level, the kernel of an Operating System manages resources. To do so, it must be able to \q{[…] execute any instruction the machine is capable of executing. \cite[1-2]{tanenbaum_modern_os}} This execution mode is known as the \textit{kernel mode} or \textit{supervisor mode}. No other piece of software should run in this mode, since, as mentioned before, it grants full access to the system. Running anything other than the kernel like this would pose a huge security risk. \q{The rest of the software runs in user mode, in which only a subset of the machine instructions is available. \cite[1-2]{tanenbaum_modern_os}}
+On the most basic level, the kernel of an Operating System manages resources. To do so, it must be able to \textit{[…] execute any instruction the machine is capable of executing. \parencite[1-2]{tanenbaum_modern_os}} This execution mode is known as the \textit{kernel mode} or \textit{supervisor mode}. No other piece of software should run in this mode, since, as mentioned before, it grants full access to the system. Running anything other than the kernel like this would pose a huge security risk. \textit{The rest of the software runs in user mode, in which only a subset of the machine instructions is available. \parencite[1-2]{tanenbaum_modern_os}}
 
 There are a lot of approaches to structuring an Operating System, and the kernel is no exception. Here are the most popular kernel models: \bigskip
 
@@ -35,7 +35,8 @@ This kernel model is the most popular option, for example being used by Unix, Li
 In a monolithic Operating System, programs use so-called \textit{system calls} to utilize the kernel's functionality. First, the program puts parameters for the system call into a place in memory known as the \textit{stack}. After this, the program executes an instruction which switches the processor from \textit{user mode} to \textit{kernel mode} and the system call is handled. After finishing the call, for example opening a file, the computer returns to \textit{user mode} and the program resumes execution. \cfcite[63]{tanenbaum_modern_os}
 
 \begin{quote}
-    In addition to the core operating system that is loaded when the computer is booted, many operating systems support loadable extensions, such as I/O device drivers and file systems. These components are loaded on demand. […] In Windows they are called DLLs (Dynamic-Link Libraries). They have file extension .dll […]. \cite[63]{tanenbaum_modern_os}
+    \itshape
+    In addition to the core operating system that is loaded when the computer is booted, many operating systems support loadable extensions, such as I/O device drivers and file systems. These components are loaded on demand. […] In Windows they are called DLLs (Dynamic-Link Libraries). They have file extension .dll […]. \parencite[63]{tanenbaum_modern_os}
 \end{quote}
 
 \textbf{Microkernel -- safe but inefficient}
@@ -58,7 +59,7 @@ In microkernels like these, programs in \textit{user mode} are divided into thre
 
 \textbf{Exokernel -- the base for multiple operating systems}
 
-Exokernels take a very different approach. Instead of having one device that runs one OS, the kernel partitions resources to be able to run multiple operating systems. Since every \q{guest OS} runs in the exokernel's \textit{user mode}, one guest crashing does not affect the whole system. When a guest ends execution, some resources can even be made larger for the remaining guests. All that an exokernel does is hosting other operating systems and partitioning resources and keeping \q{[...] the virtual machines out of each other's hair}.\cite[73]{tanenbaum_modern_os}
+Exokernels take a very different approach. Instead of having one device that runs one OS, the kernel partitions resources to be able to run multiple operating systems. Since every \q{guest OS} runs in the exokernel's \textit{user mode}, one guest crashing does not affect the whole system. When a guest ends execution, some resources can even be made larger for the remaining guests. All that an exokernel does is hosting other operating systems and partitioning resources and keeping \textit{[...] the virtual machines out of each other's hair}.\parencite[73]{tanenbaum_modern_os}
 
 The kernel sits on top of the hardware and distributes raw resources to different operating systems running on this device. Each OS is containerized and cannot access other resources except for those provided by the exokernel, as outlined in figure \ref{fig:exokernel}.
 
@@ -72,7 +73,7 @@ The kernel sits on top of the hardware and distributes raw resources to differen
 \section{The C Standard Library and Development Interface}
 \label{libc}
 
-In a nutshell, no matter the programming language, a library consists of programming tools that can be used in a lot of programs.\cite[1]{the_c_stdlib} for example, take following piece of code. Text in green explains what the code does.
+In a nutshell, no matter the programming language, a library consists of programming tools that can be used in a lot of programs. \cfcite[1]{the_c_stdlib} for example, take following piece of code. Text in green explains what the code does.
 
 \begin{lstlisting}
 #include <stdio.h> // This program uses functions out of the standardized input/output library stdio.h
@@ -94,7 +95,7 @@ The output of this program for the name $Gabriel$ would look like this:
     \includegraphics[width=0.75\textwidth]{figures/libc_output.png}
 \end{center}
 
-This program utilizes the library functions $printf$, $fgets$ and $exit$ from $stdio$ and $stdlib$ to interact with the user. The special thing about these libraries, however, is that they are part of the \textit{C standard library}. This is an interface standardized by \textit{ANSI}, the \textit{American National Standards Institute}, and \textit{ISO}, the \textit{International Standards Organization}.\cite[3]{the_c_stdlib}
+This program utilizes the library functions $printf$, $fgets$ and $exit$ from $stdio$ and $stdlib$ to interact with the user. The special thing about these libraries, however, is that they are part of the \textit{C standard library}. This is an interface standardized by \textit{ANSI}, the \textit{American National Standards Institute}, and \textit{ISO}, the \textit{International Standards Organization}. \cfcite[3]{the_c_stdlib}
 
 In a normal programming project, one would utilize the standard library which is already present on the host system. On Windows, this would be shipped in the \textit{win32} folder. On UNIX-like system such as GNU/Linux, the C standard library called \textit{glibc} normally is in use.
 
@@ -110,7 +111,7 @@ $abort$ is a good example for this. When a non-kernel program calls said libc fu
 
 \section{Drivers and Abstractions}
 
-Device drivers play another crucial role in an operating system. Their job is to abstract devices to fit to a programming interface. Therefore, a driver is used to \q{translate} input from this interface to how the device actually understands commands.\cite[1]{corbetlinuxdrivers} Hardware, and in turn devices, are ugly. At least from a programming perspective. Due to technology evolving over time, standards tend to be very inconsistent and too different to uniform on a hardware level without being incompatible with old versions. Drivers uniform this by turning the \q{ugly details} of how a device actually works into \q{beautiful} abstractions. By turning these devices into abstractions, the device driver turns \q{[...] a nearly impossible task into two managable ones.}\cite[4]{tanenbaum_modern_os} These tasks are turning the device into smart abstractions and using those to perform the task.
+Device drivers play another crucial role in an operating system. Their job is to abstract devices to fit to a programming interface. Therefore, a driver is used to \q{translate} input from this interface to how the device actually understands commands. \cfcite[1]{corbetlinuxdrivers} Hardware, and in turn devices, are ugly. At least from a programming perspective. Due to technology evolving over time, standards tend to be very inconsistent and too different to uniform on a hardware level without being incompatible with old versions. Drivers uniform this by turning the \q{ugly details} of how a device actually works into \q{beautiful} abstractions. By turning these devices into abstractions, the device driver turns \textit{[...] a nearly impossible task into two managable ones. \parencite[4]{tanenbaum_modern_os}} These tasks are turning the device into smart abstractions and using those to perform the task.
 
 For example, a file system does not want to care about which type of hard disk it is installed on, it just wants disk sector provided to write to. In this case, the operating systems looks for a driver suitable for this storage device. If it does not find the specific driver installed, the OS tries to use a generic one that could work. \cfcite[4]{tanenbaum_modern_os}
 
@@ -118,6 +119,6 @@ The most important abstraction in modern operating system is something that the 
 
 \textbf{The difference between abstraction and user interface}
 
-Abstractions and user interfaces can be easily mixed, but live in very different layers of the operating system. As discussed before, abstractions are used by drivers to provide a clean interface for other programs. \textit{User interfaces}, however, are these programs. Their job is to interact with the user. A web browser, for example, is a user interface to be able to interact with the abstraction that is the internet. Everything that a user can see on their screen is part of a user interface, let it be a file browser, text editor or even the desktop environment. \cfcite[5]{tanenbaum_modern_os}
+Abstractions and user interfaces can be easily mixed, but live in very different layers of the operating system. As discussed before, abstractions are used by drivers to provide a clean interface for other programs. \textit{User interfaces}, however, are these programs. Their job is to interact with the user. A web browser, for example, is a user interface to be able to interact with the abstraction that is the internet. Everything that a user can see on their screen is part of a user interface, let it be a file browser, text editor or even the desktop environment. \cfcite[5]{tanenbaum_modern_os} \bigskip
 
-% TODO: maybe add another section for user space?
+Now that the elements of an operating system have been identified, preparing for building your own can be started. In a way, the environment in use dictates some of the basic elements.

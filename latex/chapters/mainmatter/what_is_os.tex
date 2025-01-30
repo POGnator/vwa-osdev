@@ -5,12 +5,13 @@ Before being able to design and create your own operating system, you first must
 Nowadays, almost everyone interacts with a computer (yes, smart phones count as portable computers) on a daily basis. Such a system relies on a combination of hardware and software, which can be visualized as four layers like an onion. At the bottom, you first find the bare hardware. \cfcite[1]{tanenbaum_modern_os}
 
 \begin{quote}
-    A modern computer consists of one or more processors, some main memory, disks, printers, a keyboard, a mouse, a display, network interfaces, and various other  input/output devices. All in all, a complex system. \cite[1]{tanenbaum_modern_os}
+    \itshape
+    A modern computer consists of one or more processors, some main memory, disks, printers, a keyboard, a mouse, a display, network interfaces, and various other  input/output devices. All in all, a complex system. \parencite[1]{tanenbaum_modern_os}
 \end{quote}
 
 \textbf{Hardware -- the most basic component}
 
-It tends to be very complex and hard to understand. For example, the document outlining the \textit{Serial ATA} disk standard from 2011 alone is almost 720 pages long! \cfcite{sata_std} \q{If every application programmer had to understand how all these things work in detail, no code would ever get written.} \cite[1]{tanenbaum_modern_os} \bigskip
+It tends to be very complex and hard to understand. For example, the document outlining the \textit{Serial ATA} disk standard from 2011 alone is almost 720 pages long! \cfcite{sata_std} \textit{If every application programmer had to understand how all these things work in detail, no code would ever get written.} \parencite[1]{tanenbaum_modern_os} \bigskip
 
 \textbf{The operating system -- a clean interface}
 
@@ -19,7 +20,8 @@ This is where the operating system comes into play. Its main task is to implemen
 A very important part of modern operating systems is its ability to multitask and to provide a platform. For example, a user wants to look something up on the internet while writing an essay. Without operating systems as we know them, this workflow could look like this: First, shutting down the word processor (and in turn the computer), switching to the internet browser program, looking up the desired information, repeating the last step and then continue writing. As one can probably imagine, working like this would be very tedious. Luckily, operating systems allow multitasking and spare the user from this process. \cfcite[6]{tanenbaum_modern_os}
 
 \begin{quote}
-    Resource management includes multiplexing (sharing) resources in two different ways: In time and in space. When a resource is time multiplexed, different programs or users take turns using it. First one of them gets to use the resource, then another, and so on. For example, with only one CPU\footnote{A $CPU$, the \textit{Central Processing Unit}, also known as the processor, is the brain of a computer.} and multiple programs that want to run on it, the operating system first allocates the CPU to one program, then, after it has run long enough, another program gets to use the CPU, then another, and then eventually the first one again. \cite[6]{tanenbaum_modern_os}
+    \itshape
+    Resource management includes multiplexing (sharing) resources in two different ways: In time and in space. When a resource is time multiplexed, different programs or users take turns using it. First one of them gets to use the resource, then another, and so on. For example, with only one CPU\footnote{A $CPU$, the \textit{Central Processing Unit}, also known as the processor, is the brain of a computer.} and multiple programs that want to run on it, the operating system first allocates the CPU to one program, then, after it has run long enough, another program gets to use the CPU, then another, and then eventually the first one again. \parencite[6]{tanenbaum_modern_os}
 \end{quote}
 
 \section{What is not an Operating System?}
@@ -50,9 +52,12 @@ The need for an operating system lies in its role as a resource manager. Usually
 Turning on and shutting off a computer: This also is something that is partly controlled by the operating system. \cfcite{g4g_function_of_os}
 
 \begin{quote}
-    The process of starting or restarting the computer is known as booting. If the computer is switched off completely and if turned on then it is called cold booting. Warm booting is a process of using the operating system to restart the computer. \cite{g4g_function_of_os}
+    \itshape
+    The process of starting or restarting the computer is known as booting. If the computer is switched off completely and if turned on then it is called cold booting. Warm booting is a process of using the operating system to restart the computer. \parencite{g4g_function_of_os}
 \end{quote}
 
 Another related task of an operating system is to ensure memory safety. Now, what does this mean? When a program (e.g. a text editor) wants to run on a computer, it needs a varying amount of system memory. This depends on -- for example -- how big the opened text file is or for how long the user has not saved the document. This is where the operating system comes into play. When the text editor needs memory, it (the editor) requests it (memory) from the OS. The operating system then allocates a chunk of memory to the text editor. Now, when another program tries to access this part of memory, the operating system will refuse this access. This prevents programs from tampering with each other. \cfcite{g4g_function_of_os}\bigskip
 
-An operating system can be thought of as the \q{Administrator} of a computer: a vital yet often unseen force ensuring everything functions smoothly.
+An operating system can be thought of as the \q{Administrator} of a computer: a vital yet often unseen force ensuring everything functions smoothly.\bigskip
+
+It now has been established what an operating system is and is not. The following chapter will show examples of such software. 

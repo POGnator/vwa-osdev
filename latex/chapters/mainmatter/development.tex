@@ -40,7 +40,8 @@ The following file tree is a possible example for structuring a minimal kernel a
 \textbf{\textit{Makefile}s}: $Makefile$s are special files for the program $make$ that specify how to build a program. Instead of invoking the compilation of all necessary files by hand in the shell, the developer uses the $make$ command. That program looks for a file typically named $Makefile$ or $GNUmakefile$ and follows the build instructions outlined in its syntax. \cfcite{gnu_make} In addition,
 
 \begin{quote}
-    [make] figures out automatically which files it needs to update, based on which source files have changed. It also automatically determines the proper order for updating files, in case one non-source file depends on another non-source file. \cite{gnu_make}
+  \itshape
+  [make] figures out automatically which files it needs to update, based on which source files have changed. It also automatically determines the proper order for updating files, in case one non-source file depends on another non-source file. \parencite{gnu_make}
 \end{quote}
 
 Make is not limited to a specific programming language, which turns it into a very versatile tool. In fact, a lot of repetitive tasks on a computer can be automated by Make. \cfcite{gnu_make}\bigskip
@@ -142,7 +143,7 @@ It is now known how to and when to talk to the CMOS. However, a big problem stil
 
 \begin{figure}[!htb]
   \includegraphics[width=0.9\textwidth]{figures/cmos_registers.png}
-  \caption{An overview of the CMOS registers. 0x01, 0x03 and 0x05 should be ignored \cite[4]{cmos_rtc}}
+  \caption{An overview of the CMOS registers. 0x01, 0x03 and 0x05 should be ignored \parencite[4]{cmos_rtc}}
   \label{cmos_table}
 \end{figure}
 
@@ -151,7 +152,8 @@ It is now known how to and when to talk to the CMOS. However, a big problem stil
 These time values have an anomaly. So far, numbers have been represented as regular binary codes. Yet, the Real-Time-Clock stores numbers as \textit{BCD}s, binary coded decimals. Instead of adding up to one number, BCDs encode every digit individually à 4 bits. This is illustrated in figure \ref{fig:bcd}. In BCD, every digit is represented individually, while binary, every part of the number is added up. \cfcite{bcd}
 
 \begin{quote}
-  Binary uses only two digits (0 and 1) to represent numbers, while BCD uses four binary digits to represent each decimal digit (0 to 9). Binary is more space-efficient and easier to process, but it cannot represent decimal numbers precisely without additional processing. \cite{bcd}
+  \itshape
+  Binary uses only two digits (0 and 1) to represent numbers, while BCD uses four binary digits to represent each decimal digit (0 to 9). Binary is more space-efficient and easier to process, but it cannot represent decimal numbers precisely without additional processing. \parencite{bcd}
 \end{quote}
 
 This means that the values first have to be converted to the binary format to display the numbers correctly.

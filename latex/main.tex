@@ -141,15 +141,32 @@
 % \usepackage{amsmath,amssymb,amstext}
 % \usepackage{graphicx}
 \usetikzlibrary{arrows}
-\usepackage[backend=biber,sorting=none,maxnames=99]{biblatex}
+\usepackage[backend=biber,sorting=none,maxnames=99,style=authoryear]{biblatex}
 % \DefineBibliographyStrings{ngerman}{%
 %   urlseen = {Zugriff am}
 % }
 \addbibresource{references.bib}
 
+\makeatletter
+
+\newrobustcmd*{\parentexttrack}[1]{%
+  \begingroup
+  \blx@blxinit
+  \blx@setsfcodes
+  \blx@bibopenparen#1\blx@bibcloseparen
+  \endgroup}
+
+\AtEveryCite{%
+  \let\parentext=\parentexttrack%
+  \let\bibopenparen=\bibopenbracket%
+  \let\bibcloseparen=\bibclosebracket}
+
+\makeatother
+
+% \renewcommand{\cite}[2][]{\parencite[#1]{#2}}
 \newcommand{\q}[1]{``#1''} % Quotes
 \newcommand{\cfcite}[2][]{
-  \cite[cf.][#1]{#2}
+  \parencite[cf.][#1]{#2}
 } % Paraphrasing. Output is the same except there's a "cf." in the beginning
 
 \usepackage[edges]{forest}
