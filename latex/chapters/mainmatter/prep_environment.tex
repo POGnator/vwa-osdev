@@ -71,7 +71,7 @@ An \textit{assembler} does what its name suggests. It turns assembly code into t
 
 \textbf{The linker}
 
-Now to the final considerable part of a toolchain: the \textit{linker}. One might wonder to why there even is another stage. There is already an executable file, why would there be a need for a third step? Well, there are some reasons for that. Imagine you have a project with multiple source files and you want to use function $foo()$ from the file $bar.c$ in $main.c$. You would compile both files separately. Now, when executing $main.exe$, it would not be able to call $foo()$ since it would be missing a link to that implementation. That is the reason to why in the final step of a toolchain, a linker binds the program together, similar to a physical book. \cfcite{codespeed}\bigskip
+Now to the final considerable part of a toolchain: the \textit{linker}. One might wonder to why there even is another stage. There is already an executable file, so a third step might seem unnecessary. Well, there are some reasons for that. Imagine you have a project with multiple source files and you want to use function $foo()$ from the file $bar.c$ in $main.c$. You would compile both files separately. Now, when executing $main.exe$, it would not be able to call $foo()$ since it would be missing a link to that implementation. That is the reason to why in the final step of a toolchain, a linker binds the program together, similar to a physical book. \cfcite{codespeed}\bigskip
 
 \textbf{Cross-compilation}
 

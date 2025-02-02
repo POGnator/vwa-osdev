@@ -53,7 +53,7 @@ In an operating system following this design, all of its functionality is split 
     \label{fig:microkernel}
 \end{figure}
 
-Let us compare an audio driver on a monolithic system and a microkernel. Assuming the driver bugs out and tries to write invalid files to a disk instead of playing music, what would happen? On the microkernel, the kernel would recognize a not permitted write request, which it would deny. In the end, the audio driver would simply crash like any other user program. On a monolithic system, if the sound driver is provided by the kernel (which is the case a lot of the time) and it would try to do the same as seen before, the kernel and in turn the whole system could crash. \cfcite[65-68]{tanenbaum_modern_os}
+Let us compare an audio driver on a monolithic system and a microkernel. For example, the driver bugs out and tries to write invalid files to the storage instead of playing music. On the microkernel, the kernel would recognize a not permitted write request, which it would deny. In the end, the audio driver would simply crash like any other user program. On a monolithic system, if the sound driver is provided by the kernel (which is the case a lot of the time) and it would try to do the same as seen before, the kernel and in turn the whole system could crash. \cfcite[65-68]{tanenbaum_modern_os}
 
 In microkernels like these, programs in \textit{user mode} are divided into three layers with their own security clearance. The first and most low-level consists of device drivers. Since these have to \q{ask} the kernel to access hardware, the system is much more secure. However, this decreases efficiency of said drivers. In the second layer, you can find the operating system's servers. These provide the third layer with crucial utility, such as file systems and process management. \cfcite[65-68]{tanenbaum_modern_os} The only software that the user directly interacts with is from layer three. \bigskip
 
@@ -99,7 +99,7 @@ This program utilizes the library functions $printf$, $fgets$ and $exit$ from $s
 
 In a normal programming project, one would utilize the standard library which is already present on the host system. On Windows, this would be shipped in the \textit{win32} folder. On UNIX-like system such as GNU/Linux, the C standard library called \textit{glibc} normally is in use.
 
-Now, why do programs need libraries? Instead of relying on instance $memcpy$ (a function to copy data from one location in memory to another) from $string.h$, could a programmer implement said function instead of calling it? This is theoretically possible, yet very unpractical since at some point of a project it would mean reimplementing the complete library. However, when writing an operating system from the ground up, this standard has to be implemented before it can be used. \cfcite[190]{ansi2005iso}
+The need of libraries for programs might be unclear. Instead of relying on instance $memcpy$ (a function to copy data from one location in memory to another) from $string.h$, a programmer could implement said function instead of calling it. However, at a certain point of a project it would mean reimplementing the complete library, which is very unpractical. However, when writing an operating system from the ground up, this standard has to be implemented before it can be used. \cfcite[190]{ansi2005iso}
 
 When designing and developing a custom operating system, programmers typically write their own implementation of the C standard library as long as porting $glibc$ is not feasible. \bigskip
 

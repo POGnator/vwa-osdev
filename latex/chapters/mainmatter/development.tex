@@ -2,7 +2,7 @@ After the previous chapters, we have a good understanding of what an operating s
 
 \section{Structuring the Project}
 
-Operating systems tend to be quite big projects. The Linux \textbf{kernel} alone weighs in at around 29.5 million lines of code! \cfcite{linux_repo} This code would be horrible to maintain if it did not have any standards for how to name files and folders and where to place them. Therefore, developers should commit themselves to a fixed structure as early into programming their operating system as possible.
+Operating systems tend to be quite big projects. The Linux \textbf{kernel} alone weighs in at around 29.5 million lines of code! \cfcite{linux_repo} This code would be very hard to maintain if it did not have any standards for how to name files and folders and where to place them. Therefore, developers should commit themselves to a fixed structure as early into programming their operating system as possible.
 
 The following file tree is a possible example for structuring a minimal kernel and operating system, roughly following the folder structure as in Jonas Termansen's \textit{Meaty Skeleton} \cfcite{meaty_skeleton}:
 
@@ -31,22 +31,24 @@ The following file tree is a possible example for structuring a minimal kernel a
     ]
 \end{forest}
 
-\textbf{vwaos/src}: This is the folder in which the project resides. In this case, \textit{src} stands for \textit{source} as in \textit{source code} and \textit{vwaos} is the name of the project. \bigskip
+\textbf{vwaos/src}: This is the folder in which the project exists. In this case, \textit{src} stands for \textit{source} as in \textit{source code} and \textit{vwaos} is the name of the project. \bigskip
 
-\textbf{kernel}: This folder includes all files that are relevant to the kernel. \textit{kernel.c} is the main file that controls initial processes. In this example, the operating system follows a monolithic (see \ref{monolithic}) design, which is the reason to why drivers, for example a keyboard driver, live inside of the kernel directory. \bigskip
+\textbf{kernel}: This folder includes all files that are relevant to the kernel. \textit{kernel.c} is the main file that controls initial processes. In this example, the operating system follows a monolithic (see \ref{monolithic}) design. Therefore code for drivers, for example a keyboard driver, exists inside of the kernel folder. \bigskip
 
-\textbf{libc}: As shown in chapter \ref{libc}, any kind of standard library is another crucial part of an operating system. There are some reasons to why this is not a part of the kernel, one being for the sake of modularity and less repeated code. If the system had a completely independent $libk$ (which in itself is very similar to a normal $libc$) inside the kernel, there would be a lot of duplicate code, which is hard to maintain and could produce inconsistent output. Therefore, $libc$ is its own project and gets compiled both for user space ($libc$) and kernel space ($libk$). \bigskip
+\textbf{libc}: As shown in chapter \ref{libc}, standard libraries are another crucial part of an operating system. There are multiple reasons to why this is not a part of the kernel. By being separate, this code is more modular and does not have to be repeated. If the system had an independent $libk$ (which is very similar to a normal $libc$) inside the kernel, there would be a lot of duplicate code, which is hard to maintain and could produce inconsistent output. Therefore, $libc$ is its own project and gets compiled as both $libc$ and $libk$. \bigskip
 
-\textbf{\textit{Makefile}s}: $Makefile$s are special files for the program $make$ that specify how to build a program. Instead of invoking the compilation of all necessary files by hand in the shell, the developer uses the $make$ command. That program looks for a file typically named $Makefile$ or $GNUmakefile$ and follows the build instructions outlined in its syntax. \cfcite{gnu_make} In addition,
+\textbf{\textit{Makefile}s}: $Makefile$s are special files for the program $make$ that specify how to build a program. Instead of compiling all necessary files by hand in the command line, the developer uses the $make$ command. That program looks for a file typically named $Makefile$ or $GNUmakefile$ and follows the build instructions outlined in its syntax. \cfcite{gnu_make} In addition,
 
 \begin{quote}
   \itshape
   [make] figures out automatically which files it needs to update, based on which source files have changed. It also automatically determines the proper order for updating files, in case one non-source file depends on another non-source file. \parencite{gnu_make}
 \end{quote}
 
-Make is not limited to a specific programming language, which turns it into a very versatile tool. In fact, a lot of repetitive tasks on a computer can be automated by Make. \cfcite{gnu_make}\bigskip
+$Make$ is not limited to a specific programming language, which turns it into a very versatile tool. In fact, a lot of repetitive tasks on a computer can be automated by $Make$. \cfcite{gnu_make}\bigskip
 
-\textbf{build.sh}: This file contains a simple shell script whose job is to go into every folder, look for a $Makefile$ and, if it exists, run $make$ on it. If added to the script, it can also automatically run the newly built operating system under an emulator mentioned in chapter \ref{emulator}. \bigskip
+\textbf{build.sh}: This file contains a simple command script whose job is to go into every folder, look for a $Makefile$ and, if it exists, run $make$ on it. If added to the script, it can also automatically run the newly built operating system under an emulator mentioned in chapter \ref{emulator}. \bigskip
+
+Having focused on the project structure, it is now time to look at how to start programming an operating system.
 
 % However, even this template assumes a certain project scale, which is not in the scope of this thesis.
 
@@ -54,34 +56,36 @@ Make is not limited to a specific programming language, which turns it into a ve
 
 \textbf{The baseline}
 
-The first challenge to overcome is to write a program which can be loaded by a bootloader (see chapter \ref{bootloader}), leave the realm of the bootloader and display a simple \q{Hello, World!} text to the user. This process varies greatly between different computers and bootloaders. The focus will be set on the \textit{i686-elf} computer architecture and the \textit{GRUB} bootloader. \textit{i686-elf} was an influential computer architecture and is therefore similar to current architectures. \textit{GRUB} is one of the most used and documented bootloaders.\bigskip
+The first challenge to overcome is to write a program which can be loaded by a bootloader (see chapter \ref{bootloader}). Following this, it should leave the realm of the bootloader and display a simple text to the user, \q{Hello, World!} for example. This process varies greatly between different computers and bootloaders, although the focus will be set on the \textit{i686-elf} computer architecture and the \textit{GRUB} bootloader. \textit{i686-elf} was an influential computer architecture and is therefore similar to current architectures. \textit{GRUB} will be used since it is one of the most used and documented bootloaders.\bigskip
 
 \textbf{Setting up essentials}
 
 Before the C programming language (see \ref{c}) can be used, several essential components must be set up using raw Assembly as seen in \ref{assembly}. Since this is very intricate and requires vast knowledge of the target machine, showing the code will be skipped in favor of explaining the outcome.
 
-To begin, the bootloader (seen in \ref{bootloader}) provides the operating system with essential information and some limited functionality. The operating system requests this using its multiboot header. A multitude of features can be requested by setting flags. Specifically, in this case, we request a few essential features. Although not present in this project, it is also possible to specify where in memory to start executing and to limit the amount of data to load into memory. \cfcite[kernel/arch/i386/boot.S]{meaty_skeleton} \cfcite{multiboot} \bigskip
+To begin, the bootloader (seen in \ref{bootloader}) provides the operating system with essential information and some limited functionality. The operating system requests this using its multiboot header. A multitude of features can be requested by setting flags in this header. Specifically, in our case, we only request a few essential features. Although not present in this project, it is also possible to specify where in memory to start executing and to limit the amount of data to load into memory. \cfcite[kernel/arch/i386/boot.S]{meaty_skeleton} \cfcite{multiboot} \bigskip
 
 \textbf{Leaving the bootloader behind}
 
 After having done this, the operating system is now on its own, without further aid from the bootloader. The next step is to be able to execute compiled code written in the C programming language (see chapter \ref{c}). This code has been linked in a special way to be as independent as possible and to have full control over its layout. Still, C code is in need of a kind of preprocessor that initializes a few crucial elements.
 
-First, constant (unchanged) data baked into the operating system needs to be copied from storage to memory to be able to access it later. This data includes among other things text to be printed onto the screen. The other requirements that C sets is the existence of a so called \textit{stack} -- a kind of \q{to-do list} that can be filled and emptied by the computer. With those two features set up, the operating system can be programmed to jump to C code. \cfcite[kernel/arch/i386/linker.ld]{meaty_skeleton} \cfcite[kernel/arch/i386/boot.S]{meaty_skeleton} \bigskip
+First, constant (unchanged) data baked into the operating system needs to be copied from storage to memory to be able to access it later. This data includes among other things text to be printed onto the screen. The other requirement that C sets is the existence of a so called \textit{stack} -- a kind of \q{to-do list} that can be filled and emptied by the computer. With those two features set up, the operating system can be programmed to jump to C code. \cfcite[kernel/arch/i386/linker.ld]{meaty_skeleton} \cfcite[kernel/arch/i386/boot.S]{meaty_skeleton} \bigskip
 
 \textbf{Showing text on the screen}
 
-Up to this point, the user cannot see the work that has been done so far. This is because the OS has not sent any instructions to let text show up on the screen. This is the first crucial challenge to overcome. For this, the VGA text mode is used. Since during the boot process this mode was requested, it is ready to use. The computer is able to draw in a resolution of $80*25$ \textbf{characters} (not pixels) which are stored in memory at the predefined address number $0xB8000$. This is called the text buffer. Every character also has some attributes to itself. These attributes define the fore and back color, and if the text is blinking or not. This makes the size of the character twice as big compared to a normal character. Knowing this, the operating system needs to have routines to encode both text and color to be used for VGA. As soon as data is added to the text buffer, it will be shown on the screen. \cfcite{VGA_text} \bigskip
+Up to this point, the user cannot see the work that has been done so far. This is because the OS has not sent any instructions to let text show up on the screen. This is the first crucial challenge to overcome. For this, the VGA (Video Graphics Array) text mode is used. Since during the boot process this mode was requested, it is ready to use. The computer is able to draw in a resolution of $80*25$ \textbf{characters} (25 rows à 80 characters) which are stored in memory at the predefined address number $0xB8000$, called the text buffer.\bigskip
 
-Using this technology, the operating system is able to print almost any text to the screen. The OS can speak!
+Every character also has some attributes to itself. These attributes define the fore and back color of the screen, and if the text is blinking or not. This makes the data size of each character twice as big compared to a normal character. Knowing this, the operating system needs to have routines to encode both text and color to be used for VGA. As soon as data is added to the text buffer, it will be shown on the screen. \cfcite{VGA_text} \bigskip
+
+Using this technology, the operating system is able to print almost any text to the screen. Now, the OS can speak!
 
 \begin{figure}[!htb]
   \includegraphics[width=0.7\textwidth]{figures/helloworld.png}
   \caption{The current operating system running in qemu, my emulator of choice (see \cfcite{qemu})}
 \end{figure}
 
-\section{Expanding the Toolbox}
+\section{Expanding the Toolbox with Numbers}
 
-Right now, the operating system can display text that has been defined in the code. However, if you try to print a number onto the screen, the results do not make sense or the program does not compile at all. For example, figure \ref{error} shows the error that comes up when trying to compile the current operating system.
+Right now, the operating system can display text that has been defined in the code. However, if you try to replace the current \q{Hello, World!} with a number, e.g. 2025, the program does not compile. For example, figure \ref{error} shows the error that comes up when trying to compile the current operating system.
 
 \begin{figure}[!htb]
   \includegraphics[width=0.9\textwidth]{figures/error.png}
@@ -89,7 +93,7 @@ Right now, the operating system can display text that has been defined in the co
   \label{error}
 \end{figure}
 
-To fix this, the functionality of $libc$ (see \ref{libc}), specifically of formatted printing, must be recreated.\bigskip
+To fix this, the functionality of $libc$ (see \ref{libc}), specifically of printing numbers, must be recreated.\bigskip
 
 \textbf{Understanding ASCII letters}
 
@@ -104,11 +108,13 @@ In computing, everything is a number. It is the job of the machine to visualize 
 
 \textbf{Representing numbers in ASCII}
 
-Why is this important? The operating system that has been made so far can only print predefined text but no real numbers. The work that has to be done now is to make a function that can be fed a number and print it on the screen.
+Knowing how ASCII works is important because right now, the current operating system can only print predefined text. However, when trying to output a number, it will fail. The work that has to be done now is to make a function that can be fed a number and print it on the screen.
 
-Numbers, digits to be specific, therefore also have a number associated with them. The number that represents the character \q{0} is 48 (Take note of this number). The remaining digits follow. Knowing this, a neat algorithm can be engineered. The program first takes the number, for example 419 and extracts its digits into separate locations in memory. The conversion to a regular piece of text at this point is almost done. Now, in a loop, the program just needs to add 48, the value of the ASCII representation of \q{0}, to each of the digits. This results in an ASCII code of the specific digit (for example, the ASCII code for the number 4 is $48 + 4 = 52$). Finally, the program concatenates the ASCII codes and the conversion from a number to text is done. \cfcite{ascii}
+Digits represented in ASCII therefore also have a number associated to them. The number that is linked to the character \q{0} is 48 (Take note of this number), followed by the remaining digits.\bigskip
 
-With that being done, a crucial step towards diagnosing issues during further development has been taken.
+Knowing this, a neat algorithm can be engineered. For example, the number 419 should be printed. The program first takes the number and extracts its digits into separate locations in memory. The conversion to a regular piece of text at this point is almost done. Now, in a loop, the program just needs to add 48, the value of the ASCII representation of \q{0}, to each of the digits. This results in an ASCII code of the specific digit (for example, the ASCII code for the number 4 is $48 + 4 = 52$, therefore the ASCII code for 419 is 52, 49, 57). Finally, the program concatenates the ASCII codes and the conversion from a number to text is done. \cfcite{ascii}
+
+By being able to handle numbers, a crucial step towards diagnosing issues during further development has been taken.
 
 \section{Interacting with the Hardware}
 
@@ -116,11 +122,11 @@ Up to this point, the operating system has only been able to display information
 
 \textbf{CMOS and RTC -- the gatekeepers of time (in computing)}
 
-A special chip on the motherboard called the \sloppy{\textit{Complementary Metal-Oxide-Semiconductor}}, \textit{CMOS} for short stores amongst other things all information about time and date. \textit{RTC}, the \textit{Real-Time Clock} is the most interesting part of the chip, since it holds all time values.\bigskip
+A special chip on the motherboard called the \sloppy{\textit{Complementary Metal-Oxide-Semiconductor}}, \textit{CMOS} for short, stores amongst other things all information about time and date. \textit{RTC}, the \textit{Real-Time Clock} is the most interesting part of the chip, since it holds all time values.\bigskip
 
 \textbf{Talking to the hardware}
 
-To interact with different pieces of hardware, the computer uses so-called \textit{ports} to request and receive data. Every part of the computer has one or multiple port numbers to be accessed by other components. The \textit{CMOS} always uses port $0x70$ to receive data. To receive data from the CMOS, port $0x71$ must be used. The instructions \textit{outb} and \textit{inb} are used to interact with this component. \textit{outb} sends some data to a device and \textit{inb} returns data to the processor.
+To interact with different pieces of hardware, the computer uses so-called \textit{ports} to request and receive data. Every part of the computer has one or multiple port numbers to be accessed by other components. The \textit{CMOS} always uses port $0x70$ to receive data. To receive data from the CMOS, port $0x71$ must be used by the programmer. The instructions \textit{outb} and \textit{inb} are used to interact with this component. \textit{outb} sends some data to a device and \textit{inb} returns data to the processor.
 
 To access the chip's registers (small parts of memory holding the accessible information), code can look similar to the following. The text in green describes the code. \cfcite{cmos_rtc}
 
@@ -130,16 +136,16 @@ outb(0x70 /*port number*/, 9 /*data sent to port*/); // The number 9 is sent to 
 int answer = inb(0x71); // After requesting data, the response is then read out from port 0x71 and saved in the variable "answer".
 \end{lstlisting}
 
-The ability to communicate with the CMOS has now been established. Now, how can a program be written to tell the time? \bigskip
+The ability to communicate with the CMOS has now been established. The next step is to write a program to tell the time. \bigskip
 
 \textbf{Reading correct values from the CMOS}
 
-The CMOS is a very slow chip compared to the system's main processor. When reading out a register, it might happen that it updates itself while accessing its value. This can lead to false values being saved. To prevent this, the CMOS uses a part of register 0xA to tell the user if values are being updated. If the value of this is 1, an update is in progress and the program should not access the value to avoid a wrong output. \cfcite{cmos_rtc}
+The CMOS is a very slow chip compared to the system's main processor. When reading out a register, it might happen that it updates itself while the main processor is accessing its value. This can lead to false values being saved. To prevent this, the CMOS uses a part of register 0xA to tell the user if values are being updated. If the value of this is 1, an update is in progress and the program should not access the value to avoid a wrong output. \cfcite{cmos_rtc}
 
 This means the program to tell the time first waits until this so-called \textit{Update in Progress-Flag} is 0, and then reads the value from an arbitrary CMOS register. \cfcite{cmos_rtc}\bigskip
 
 % which register for which time
-It is now known how to and when to talk to the CMOS. However, a big problem still remains. Which register holds which value? This can be read from the table in figure \ref{cmos_table}.\bigskip
+It is now known how to and when to talk to the CMOS. However, a big problem still remains. It is unclear which register holds which value. This can be read from the table in figure \ref{cmos_table}.\bigskip
 
 \begin{figure}[!htb]
   \includegraphics[width=0.9\textwidth]{figures/cmos_registers.png}
@@ -147,7 +153,7 @@ It is now known how to and when to talk to the CMOS. However, a big problem stil
   \label{cmos_table}
 \end{figure}
 
-\textbf{Binary Coded Decimals versus Binary codes}
+\textbf{Binary Coded Decimals versus Binary Codes}
 
 These time values have an anomaly. So far, numbers have been represented as regular binary codes. Yet, the Real-Time-Clock stores numbers as \textit{BCD}s, binary coded decimals. Instead of adding up to one number, BCDs encode every digit individually à 4 bits. This is illustrated in figure \ref{fig:bcd}. In BCD, every digit is represented individually, while binary, every part of the number is added up. \cfcite{bcd}
 
@@ -172,7 +178,7 @@ This means that the values first have to be converted to the binary format to di
   \label{fig:time}
 \end{figure}
 
-With this being done, the operating system can now act as a digital clock. Also, with a correct algorithm in place, it can be used as a timer. The current product provides a solid foundation for further development.
+With this being done, the operating system can now convert BCDs to binary and therefore act as a digital clock. Also, with a correct algorithm in place, it can be used as a timer. The current product provides a solid foundation for further development.
 
 \begin{figure}[!htb]
   \includegraphics[width=0.9\textwidth]{figures/final.png}
