@@ -19,7 +19,25 @@
         {
             "name": "linux",
             "includePath": [
-                "${workspaceFolder}/**"
+                "${workspaceFolder}/**",
+                "/root/opt/cross/lib/gcc/i686-elf/14.1.0/include/"
+            ],
+            "defines": [
+                "_DEBUG",
+                "UNICODE",
+                "_UNICODE",
+                "__STDC_HOSTED__=0"
+            ],
+            "windowsSdkVersion": "10.0.19041.0",
+            "cStandard": "c17",
+            "cppStandard": "c++17",
+            "intelliSenseMode": "linux-gcc-x86",
+            "compilerPath": "/root/opt/cross/bin/i686-elf-gcc"
+        },
+        {
+            "name": "vwaos",
+            "includePath": [
+                "/mnt/c/Users/Gabriel/Documents/GitHub/vwa-osdev/**"
             ],
             "defines": [
                 "_DEBUG",
@@ -27,10 +45,16 @@
                 "_UNICODE"
             ],
             "windowsSdkVersion": "10.0.19041.0",
-            "compilerPath": "C:/MinGW/bin/gcc.exe",
+            "compilerPath": "/usr/bin/false",
             "cStandard": "c17",
             "cppStandard": "c++17",
-            "intelliSenseMode": "linux-gcc-x86"
+            "intelliSenseMode": "linux-gcc-x86",
+            "compilerPathInCppPropertiesJson": "/root/opt/cross/bin/i686-elf-gcc",
+            "mergeConfigurations": false,
+            "recursiveIncludes": {},
+            "browse": {
+                "limitSymbolsToIncludedHeaders": true
+            }
         }
     ],
     "version": 4

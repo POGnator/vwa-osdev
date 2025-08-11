@@ -1,6 +1,6 @@
-#include <stdio.h>
+#include <kernel/panic.h>
 
 void hcf(void) {
-    printf("\nExited kmain! Halting...");
+    kerror("\nExited kmain! Halting...");
     while(1) asm("hlt");
 }
